@@ -671,6 +671,8 @@ Depoda `.env` ve veri tabanı olmadığından giriş 503 veriyordu.
   bu bilgisayara açıkken çalışır; `CT_TANITIM_GIRIS=0` kapatır.
 - **Test:** `tests/test_tanitim_giris.py` (8 test). Temiz kopyada, veri tabanısız: giriş çalıştı; I08 ve iki PTB-XL
   CSV dosyası eklenince kayıt yüklendi ve akış başladı. Boş veri tabanında açılma yalnızca birim testle denendi.
+- **Örnek veri:** GitHub deposuna I08 kaydı ve iki PTB-XL CSV dosyası eklendi (~18 MB). Dosyası olmayan kayıt
+  seçilince artık dosya yolu yerine açıklama gösterilir (404).
 
 ## 6. Sık kullanılan komutlar
 ```powershell

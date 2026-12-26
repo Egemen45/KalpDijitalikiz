@@ -1,0 +1,4 @@
+*.dat binary
+*.atr binary
+*.npz binary
+*.glb binary

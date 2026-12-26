@@ -184,6 +184,10 @@ async def api_load(request: Request):
         return J({"ok": True, "twin": s.twin.snapshot(), "stream": s.emulator.stats()})
     except KeyError as e:
         return J({"error": f"Geçersiz kayıt: {e}"}, 404)
+    except FileNotFoundError as e:
+        log.warning("Kayıt dosyası yok: %s", e)
+        return J({"error": f"{rid} kaydının dosyası bu bilgisayarda yok. GitHub sürümünde yalnızca I08 (Seda Kurt) "
+                           "bulunur; diğerleri için README'deki INCART bağlantısını kullanın."}, 404)
     except Exception as e:  # noqa: BLE001
         log.exception("yükleme hatası")
         return J({"error": f"Kayıt yüklenemedi: {e}"}, 500)

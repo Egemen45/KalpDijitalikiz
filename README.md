@@ -17,11 +17,12 @@ Giriş için veri tabanı veya `.env` dosyası gerekmez.
 |---|---|---|
 | `admin@gmail.com` | `admin123` | Sistem yöneticisi (tüm sayfalar) |
 
-**EKG kaydı oynatmak için** veri setleri gerekir (boyutları nedeniyle depoda yoktur). Proje köküne koyun:
+**EKG kaydı oynatmak için** hasta listesinden **Seda Kurt**'un kaydını (I08) seçin. Depoda yalnızca bu kayıt ile
+benzer hasta araması için iki PTB-XL tablosu vardır; diğer hastaların kayıtları için tam veri setini proje köküne koyun:
 
-- [INCART](https://physionet.org/content/incartdb/1.0.0/) → `incartdb-1.0.0/` (denemek için tek kayıt yeter: `I08.dat`, `I08.hea`, `I08.atr`)
+- [INCART 1.0.0](https://physionet.org/content/incartdb/1.0.0/) → `incartdb-1.0.0/` (lisans: Open Data Commons Attribution 1.0)
 - [PTB-XL 1.0.1](https://physionet.org/content/ptb-xl/1.0.1/) → `ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.1/`
-  (veri tabanı olmadan yalnızca `ptbxl_database.csv` ve `scp_statements.csv` yeter)
+  (lisans: CC BY 4.0). Depodaki dosyalar bu kaynaklardan değiştirilmeden alınmıştır.
 
 **Saklı yordam, tetikleyici, karmaşık sorgu ve hata demosu** PostgreSQL ister; aşağıdaki kurulumu izleyin.
 Hiç kullanıcısı olmayan yeni veri tabanında yukarıdaki hesap ilk açılışta kendiliğinden oluşur.

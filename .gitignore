@@ -7,7 +7,11 @@ __pycache__/
 backups/
 *.dump
 certs/
-incartdb-*/
-ptb-xl-*/
+incartdb-*/*
+!incartdb-1.0.0/I08.*
+ptb-xl-*/*
+!ptb-xl-*/ptbxl_database.csv
+!ptb-xl-*/scp_statements.csv
+!ptb-xl-*/LICENSE.txt
 ecgrdvq*/
 ecgcipa/
