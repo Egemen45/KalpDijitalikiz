@@ -38,7 +38,7 @@ async function yukle() {
   const ana = new THREE.DirectionalLight(0xfff6ee, 2.4); ana.position.set(5, 9, 12); sahne.add(ana);
   const arka = new THREE.DirectionalLight(0xdde9f5, 1.1); arka.position.set(-9, 4, -6); sahne.add(arka);
   govde = new THREE.Group(); sahne.add(govde);
-  const g = await new GLTFLoader().loadAsync("/static/vendor/kalp-web.glb?v=23");
+  const g = await new GLTFLoader().loadAsync("/static/vendor/kalp-web.glb?v=24");
   g.scene.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; if (o.material.map) o.material.map.anisotropy = 8; } });
   for (const iz of g.animations[0].tracks) {
     const n = iz.name.lastIndexOf("."), ad = iz.name.slice(0, n), kemik = g.scene.getObjectByName(ad);

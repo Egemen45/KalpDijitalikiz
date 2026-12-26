@@ -60,7 +60,7 @@ sunucuda yürür, tarayıcıya Google belirteci hiç ulaşmaz:
 
 **Hesap kuralları**
 
-* Google ile **yeni hesap açılmaz** (FG-38): e-posta `kullanici` tablosunda kayıtlı ve aktif olmalıdır. Rol
+* Bu akışta Google ile **yeni hesap açılmaz** (FG-38): e-posta `kullanici` tablosunda kayıtlı ve aktif olmalıdır. Rol
   Google'dan değil bu tablodan gelir.
 * İlk girişte hesap, Google'ın değişmeyen kimliğine (`google_sub`) bağlanır; sonraki girişler ona bakar.
 * İlk bağlanma yalnızca `gmail.com` veya Google Workspace adresiyle yapılır: Google başka adreslerin bugünkü
@@ -83,8 +83,23 @@ CT_GOOGLE_CLIENT_SECRET=...                # paylaşılmaz, commit edilmez
 
 4. Girecek kişinin Google e-postasıyla hesap açın (Yönetim → Kullanıcılar veya `scripts.kullanici_olustur`).
 
-İki değer boşsa düğme görünmez, parola ile giriş aynen çalışır. Testler Google'a bağlanmaz, belirteç imzalayan
+Gizli anahtar yoksa aşağıdaki düğme yöntemi kullanılır; parola ile giriş her durumda çalışır. Testler Google'a bağlanmaz, belirteç imzalayan
 sahte bir sağlayıcı kullanır: `py -3.13 -m pytest -q tests/test_google_giris.py`.
+
+### Gizli anahtarsız Google düğmesi (projeyi indiren herkes için)
+
+`.env`'de `CT_GOOGLE_CLIENT_SECRET` yoksa ve sunucu yalnızca bu bilgisayara açıksa kullanılır (`google_giris.yontem`).
+Google'ın düğmesi (Google Identity Services) kimlik belirtecini tarayıcıya verir, sunucu doğrular:
+
+1. `GET /api/auth/google/nonce` istemci kimliğini ve bu tarayıcının çerezine bağlı, tek kullanımlık `nonce`'u verir.
+2. Tarayıcı belirteci `POST /api/auth/google/kimlik` ile iletir. İmza, `iss`, `aud`, `azp`, `exp`, `nonce` kod
+   akışındaki işlevle doğrulanır.
+3. Hesap yoksa `sp_google_hesap_ac` **hekim** hesabı açar (yönetici açılamaz); veri tabanı yoksa yalnızca oturum açılır.
+   Var olan hesaba bağlanma kuralları değişmez.
+
+İstemci kimliği (`config.GOOGLE_GENEL_ISTEMCI`) gizli değildir ve yalnızca konsolda izin verilen adreslerde çalışır.
+Google konsolunda **Authorized JavaScript origins**: `http://localhost` ve `http://localhost:8765`; test kullanıcısı
+olmayanların girebilmesi için uygulama yayımlanmış ("In production") olmalıdır. Port değişirse düğme çalışmaz.
 
 ### HTTPS (FOG-14)
 

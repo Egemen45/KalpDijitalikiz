@@ -312,6 +312,34 @@ EXCEPTION
 END;
 $$;
 
+-- 7b) Google kimliğine bağlı yeni hesap: gizli anahtarsız yerel kurulumda, ilk Google girişinde çağrılır.
+--     Rol parametre değildir; bu yolla yönetici hesabı açılamaz. Özet, kimsenin bilmediği rastgele paroladandır.
+CREATE OR REPLACE FUNCTION sp_google_hesap_ac(
+    p_sub       TEXT,
+    p_eposta    TEXT,
+    p_ad_soyad  TEXT,
+    p_ozet      TEXT
+) RETURNS INT
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_id INT;
+BEGIN
+    IF COALESCE(btrim(p_sub), '') = '' THEN
+        RAISE EXCEPTION 'Google kimliği boş olamaz.' USING ERRCODE = 'P0001';
+    END IF;
+    IF p_ozet IS NULL OR length(p_ozet) < 20 THEN
+        RAISE EXCEPTION 'Parola özeti geçersiz; düz metin parola saklanamaz (FOG-18).' USING ERRCODE = 'P0001';
+    END IF;
+    INSERT INTO kullanici(eposta, ad_soyad, parola_ozeti, rol_kodu, google_sub)
+    VALUES (lower(btrim(p_eposta)), p_ad_soyad, p_ozet, 'hekim', p_sub)
+    RETURNING kullanici_id INTO v_id;
+    RETURN v_id;
+EXCEPTION
+    WHEN unique_violation THEN
+        RAISE EXCEPTION 'Bu e-posta veya Google hesabıyla bir kullanıcı zaten var.' USING ERRCODE = 'P0001';
+END;
+$$;
+
 -- 8) Sayısal sistem ayarını okur (tetikleyiciler ve API kullanır).
 CREATE OR REPLACE FUNCTION fn_ayar_sayi(p_anahtar TEXT, p_varsayilan REAL)
 RETURNS REAL LANGUAGE plpgsql STABLE AS $$

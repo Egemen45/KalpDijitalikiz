@@ -674,6 +674,17 @@ Depoda `.env` ve veri tabanı olmadığından giriş 503 veriyordu.
 - **Örnek veri:** GitHub deposuna I08 kaydı ve iki PTB-XL CSV dosyası eklendi (~18 MB). Dosyası olmayan kayıt
   seçilince artık dosya yolu yerine açıklama gösterilir (404).
 
+## 22. Gizli anahtarsız Google girişi (2026-12-26)
+
+Projeyi indiren herkes "Google ile devam et"i kullanabilsin diye; ayrıntı `docs/ENTEGRASYONLAR.md` §1.
+
+- **`google_giris.py` / `server.py`:** `yontem()` "kod" (gizli anahtar varsa, değişmedi) veya "dugme" döner;
+  `/api/auth/google/nonce` ve `/kimlik` eklendi. `/api/auth/me` içindeki `google` artık yöntemin adıdır.
+- **Veri tabanı:** `sp_google_hesap_ac` (yalnızca hekim rolü). Tablo değişmedi.
+- **Arayüz:** Google'ın düğmesi; 127.0.0.1'de açılan sayfa önce localhost'a geçer. `?v=23` → `?v=24`.
+- **Test:** `tests/test_google_giris.py` 26 test (sahte sağlayıcı); biri kaynakta gizli anahtar arar.
+- **Açık iş:** Google konsolunda `http://localhost:8765` izinli adres değildi (403), gerçek hesapla denenmedi.
+
 ## 6. Sık kullanılan komutlar
 ```powershell
 py -3.13 -m scripts.extract_ecgrdvq_features             # ECGRDVQ öznitelikleri + QT doğrulaması (~3 dk, bir kez)

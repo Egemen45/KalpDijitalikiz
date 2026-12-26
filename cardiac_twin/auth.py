@@ -55,8 +55,13 @@ def _b64d(s: str) -> bytes:
 TANITIM_EPOSTA, TANITIM_PAROLA = "admin@gmail.com", "admin123"
 
 
+def yerel_sunucu() -> bool:
+    """Sunucu yalnızca bu bilgisayardan mı erişilebilir?"""
+    return settings.host in ("127.0.0.1", "localhost", "::1")
+
+
 def tanitim_acik() -> bool:
-    return bool(settings.tanitim_giris) and settings.host in ("127.0.0.1", "localhost", "::1")
+    return bool(settings.tanitim_giris) and yerel_sunucu()
 
 
 def tanitim_dogrula(eposta: str, parola: str) -> bool:

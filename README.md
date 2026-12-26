@@ -11,11 +11,15 @@ sinyali işleyen, hastanın dijital ikizini sürekli güncelleyen, anomali tespi
 Giriş için veri tabanı veya `.env` dosyası gerekmez.
 
 1. Python 3.13 ile paketleri kurun (aşağıda "Kurulum" 1. adım) ve başlatın: `py -3.13 run.py`
-2. http://127.0.0.1:8765 adresini açıp yönetici hesabıyla girin:
+2. http://localhost:8765 adresini açıp yönetici hesabıyla girin:
 
 | E-posta | Şifre | Rol |
 |---|---|---|
 | `admin@gmail.com` | `admin123` | Sistem yöneticisi (tüm sayfalar) |
+
+**Google ile devam et** de ayar istemeden çalışır: kendi Google hesabınızla girince bu bilgisayarda size bir hekim
+hesabı açılır (veri tabanı yoksa yalnızca o oturum için). Yönetici sayfaları için yukarıdaki hesabı kullanın.
+Düğme yalnızca `http://localhost:8765` adresinde çalışır; depoda gizli anahtar yoktur, yalnızca herkese açık istemci kimliği vardır.
 
 **EKG kaydı oynatmak için** hasta listesinden **Seda Kurt**'un kaydını (I08) seçin. Depoda yalnızca bu kayıt ile
 benzer hasta araması için iki PTB-XL tablosu vardır; diğer hastaların kayıtları için tam veri setini proje köküne koyun:

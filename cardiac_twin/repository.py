@@ -321,6 +321,7 @@ class Repository:
                            OR to_regclass('ilac_senaryosu') IS NULL
                            OR to_regclass('kullanici') IS NULL
                            OR to_regproc('sp_google_giris') IS NULL
+                           OR to_regproc('sp_google_hesap_ac') IS NULL
                            OR NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='trg_parca_qt_uyari')
                            OR NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='trg_ayar_dogrula')"""
                 ).fetchone()[0]
@@ -507,6 +508,12 @@ class Repository:
                           "FROM sp_google_giris(%s::text,%s::text,%s::boolean)",
                           (sub, eposta, eposta_guvenilir)).fetchone()
         return dict(zip(["durum", "eposta", "ad_soyad", "rol_kodu", "yeni_baglanti"], r))
+
+    def google_hesap_ac(self, sub: str, eposta: str, ad: str, ozet: str) -> int:
+        """Google kimliğine bağlı yeni hekim hesabı (yalnızca gizli anahtarsız yerel kurulumda çağrılır)."""
+        with self.conn() as c:
+            return c.execute("SELECT sp_google_hesap_ac(%s::text,%s::text,%s::text,%s::text)",
+                             (sub, eposta, ad, ozet)).fetchone()[0]
 
     def token_iptal(self, jti: str, kullanici: str, gecerlilik):
         with self.conn() as c:

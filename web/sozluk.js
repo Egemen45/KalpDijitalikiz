@@ -2,7 +2,7 @@
 "use strict";
 let SOZLUK = { tani: {}, ust_sinif: {}, ritim: {}, olay: {}, kayit: {}, onerilen: [] };
 async function sozlukYukle() {
-  try { SOZLUK = await (await fetch("/static/sozluk.json?v=23")).json(); } catch (e) { console.error("sözlük yüklenemedi", e); }
+  try { SOZLUK = await (await fetch("/static/sozluk.json?v=24")).json(); } catch (e) { console.error("sözlük yüklenemedi", e); }
 }
 const bilinmeyen = (ad) => ({ sade: ad, tip: ad });
 const ritimMetni = (kod) => SOZLUK.ritim[kod] || bilinmeyen(kod);

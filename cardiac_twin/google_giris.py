@@ -7,9 +7,13 @@ Akış (tamamı sunucuda; tarayıcı yalnızca yönlendirilir):
   3. `tamamla` : state çerezle karşılaştırılır (CSRF), kod belirtece çevrilir, kimlik belirtecinin (ID token)
                  RS256 imzası, iss, aud, azp, exp ve nonce alanları doğrulanır.
 
+Gizli anahtar yoksa (`yontem` = "dugme"): Google'ın kendi düğmesi (Google Identity Services) kimlik belirtecini
+tarayıcıya verir, sunucu aynı doğrulamayı yapar (`dugme_baslat`, `dugme_tamamla`). Yalnızca yerel sunucuda açıktır.
+
 * Uç adresler ve imza anahtarları Google'ın OpenID keşif belgesinden okunur, koda gömülmez.
 * İstemci gizli anahtarı yalnızca .env'dedir; Google belirteçleri saklanmaz ve loglanmaz.
-* Buradan çıkan kimlik tek başına oturum açmaz: hesabı `sp_google_giris` arar, yeni hesap açılmaz (FG-38).
+* Buradan çıkan kimlik tek başına oturum açmaz: hesabı `sp_google_giris` arar. Kod akışında yeni hesap
+  açılmaz (FG-38); düğme yönteminde kişi kendi bilgisayarındadır, ilk girişte hekim hesabı açılır.
 """
 from __future__ import annotations
 
@@ -32,6 +36,8 @@ YAYINCILAR = ("https://accounts.google.com", "accounts.google.com")
 COOKIE_YOLU = "/api/auth/google"
 BASLA_YOLU = COOKIE_YOLU + "/basla"
 DONUS_YOLU = COOKIE_YOLU + "/callback"
+NONCE_YOLU = COOKIE_YOLU + "/nonce"
+KIMLIK_YOLU = COOKIE_YOLU + "/kimlik"
 AKIS_COOKIE = "ct_google_akis"
 AKIS_OMRU_SN = 10 * 60
 SAAT_PAYI_SN = 60                   # Google ile bu makinenin saati arasındaki kabul edilen fark
@@ -44,6 +50,13 @@ class GoogleHata(Exception):
     def __init__(self, kod: str, mesaj: str = ""):
         super().__init__(mesaj or kod)
         self.kod = kod
+
+
+def yontem() -> str | None:
+    """"kod": gizli anahtarla sunucu akışı; "dugme": gizli anahtarsız Google düğmesi; None: kapalı."""
+    if settings.google.hazir:
+        return "kod"
+    return "dugme" if settings.google.client_id and auth.yerel_sunucu() else None
 
 
 # --------------------------------------------------------------------------- adresler ve HTTP
@@ -126,7 +139,7 @@ def baslat() -> tuple[str, str]:
 
 # --------------------------------------------------------------------------- 2. adım
 def tamamla(parametreler: dict, cerez: str) -> dict:
-    """Dönüş isteğini doğrular. -> {"sub", "eposta", "eposta_guvenilir"}"""
+    """Dönüş isteğini doğrular. -> {"sub", "eposta", "eposta_guvenilir", "ad"}"""
     akis = _akis_oku(cerez)
     if not hmac.compare_digest(str(parametreler.get("state", "")).encode(), akis["state"].encode()):
         raise GoogleHata("akis", "state uyuşmuyor")
@@ -139,14 +152,34 @@ def tamamla(parametreler: dict, cerez: str) -> dict:
         "grant_type": "authorization_code", "code": parametreler["code"], "redirect_uri": donus_adresi(),
         "client_id": settings.google.client_id, "client_secret": settings.google.client_secret,
         "code_verifier": akis["pkce"]})
-    p = kimlik_belirteci_dogrula(yanit.get("id_token") or "", akis["nonce"])
+    return _kimlik(kimlik_belirteci_dogrula(yanit.get("id_token") or "", akis["nonce"]))
+
+
+def _kimlik(p: dict) -> dict:
+    """Doğrulanmış belirtecin alanlarından uygulamanın kullandığı kimliği çıkarır."""
     eposta = str(p.get("email") or "").strip().lower()
     if not eposta or p.get("email_verified") not in (True, "true"):
         raise GoogleHata("eposta_guvenilmez", "e-posta yok veya doğrulanmamış")
     # Google yalnızca gmail.com ve Workspace (`hd`) adreslerinin bugünkü sahibini kesin bilir. Diğerlerinde
     # doğrulama eski kalmış olabilir; böyle bir adresle var olan hesaba ilk bağlanma yapılmaz.
     guvenilir = eposta.endswith(("@gmail.com", "@googlemail.com")) or bool(p.get("hd"))
-    return {"sub": p["sub"], "eposta": eposta, "eposta_guvenilir": guvenilir}
+    ad = " ".join(str(p.get("name") or "").split())[:80] or eposta.split("@")[0]
+    return {"sub": p["sub"], "eposta": eposta, "eposta_guvenilir": guvenilir, "ad": ad}
+
+
+# --------------------------------------------------------------------------- gizli anahtarsız düğme
+def dugme_baslat() -> tuple[str, str]:
+    """(Google düğmesine verilecek nonce, akış çerezinin değeri)"""
+    nonce = secrets.token_urlsafe(32)
+    return nonce, _akis_yaz({"tur": "dugme", "nonce": nonce, "exp": int(time.time()) + AKIS_OMRU_SN})
+
+
+def dugme_tamamla(belirtec: str, cerez: str) -> dict:
+    """Tarayıcının ilettiği kimlik belirtecini doğrular; nonce bu tarayıcının çerezindekiyle eşleşmelidir."""
+    akis = _akis_oku(cerez)
+    if akis.get("tur") != "dugme":
+        raise GoogleHata("akis", "çerez başka bir giriş akışına ait")
+    return _kimlik(kimlik_belirteci_dogrula(belirtec, akis["nonce"]))
 
 
 def _imza_anahtari(kid: str) -> dict:

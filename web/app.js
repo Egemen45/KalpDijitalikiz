@@ -72,7 +72,7 @@ async function init() {
   window.addEventListener("hashchange", router);
   try {
     const me = await (await fetch("/api/auth/me")).json();
-    S.auth = me.auth !== false; S.google = !!me.google; S.user = me.oturum ? me.kullanici : null;
+    S.auth = me.auth !== false; S.google = me.google || null; S.user = me.oturum ? me.kullanici : null;
   } catch (e) { S.user = null; }
   await sozlukYukle();
   if (!S.user && S.auth) { goto("giris"); return; }

@@ -189,13 +189,19 @@ class BildirimConfig:
         return bool(self.sms_url and self.alici_gsm)
 
 
+# Projenin herkese açık Google istemci kimliği. Gizli değildir: tarayıcıya zaten gönderilir ve yalnızca
+# Google konsolunda izin verilen adreslerde çalışır. Gizli anahtar (client secret) buraya ASLA yazılmaz.
+GOOGLE_GENEL_ISTEMCI = "1095239938787-5le24bh1llusnllc1bu08gsd2631t3hv.apps.googleusercontent.com"
+
+
 @dataclass
 class GoogleConfig:
-    """Google ile giriş (OAuth 2.0 + OpenID Connect). Kimlik bilgileri YALNIZCA .env dosyasından okunur.
+    """Google ile giriş (OpenID Connect). Gizli anahtar YALNIZCA .env dosyasından okunur.
 
-    İkisi de tanımlı değilse giriş ekranında Google düğmesi görünmez; parola ile giriş etkilenmez.
+    Gizli anahtar varsa OAuth 2.0 kod akışı, yoksa gizli anahtar istemeyen Google düğmesi kullanılır
+    (`google_giris.yontem`). CT_GOOGLE_CLIENT_ID= (boş) Google ile girişi kapatır.
     """
-    client_id: str = _env("CT_GOOGLE_CLIENT_ID", "")
+    client_id: str = _env("CT_GOOGLE_CLIENT_ID", GOOGLE_GENEL_ISTEMCI)
     client_secret: str = _env("CT_GOOGLE_CLIENT_SECRET", "")
     redirect_uri: str = _env("CT_GOOGLE_REDIRECT_URI", "")  # boşsa host/port'tan türetilir
 

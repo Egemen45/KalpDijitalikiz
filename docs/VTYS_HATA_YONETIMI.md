@@ -36,6 +36,7 @@ yarım kayıt kalmaz. Uygulama katmanı çökerse veya başka bir istemci bağla
 | `sp_senaryo_bitir` | Senaryoyu kapatır, sonuç özetini yazar | VTG-21 |
 | `sp_hekim_karari_kaydet` | Teşhis / bulgu notu / geri bildirim | VTG-22/23/30, FG-30 |
 | `sp_kullanici_olustur` | Hesap açar; **düz parola kabul etmez** (yalnızca bcrypt özeti) | FG-38, FOG-18 |
+| `sp_google_hesap_ac` | Gizli anahtarsız yerel kurulumda ilk Google girişinde hekim hesabı açar | FG-29 |
 | `sp_google_giris` | Doğrulanmış Google kimliğiyle hesabı bulur, ilk girişte bağlar; hesap açmaz | FG-29, FG-38 |
 | `fn_ayar_sayi` | Sayısal sistem ayarını okur; bozuk değerde varsayılana düşer | FG-32, FOG-11 |
 

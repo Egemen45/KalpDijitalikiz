@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import secrets
 import time
+from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -17,7 +19,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from starlette.testclient import TestClient
 
-from cardiac_twin import auth, google_giris
+from cardiac_twin import auth, google_giris, server
 from cardiac_twin.config import settings
 from cardiac_twin.repository import get_repository
 from cardiac_twin.server import app
@@ -165,7 +167,7 @@ def test_google_ile_giris_oturum_acar_ve_hesabi_baglar(istemci, hesap, sahte):
     r = _don(istemci, _basla(istemci, sahte))
     assert r.status_code == 303 and r.headers["location"] == "/"
     me = istemci.get("/api/auth/me").json()
-    assert me["kullanici"] == {"eposta": EPOSTA, "ad": "Pytest Google", "rol": "hekim"} and me["google"] is True
+    assert me["kullanici"] == {"eposta": EPOSTA, "ad": "Pytest Google", "rol": "hekim"} and me["google"] == "kod"
     assert istemci.get("/api/admin/ozet").status_code == 403              # rol Google'dan değil hesaptan gelir
     assert _bagli_sub() == "g-1"
     # Sonraki girişte e-posta değişmiş olsa da hesap `sub` ile bulunur
@@ -221,8 +223,10 @@ def test_pasif_baska_kimlik_ve_guvenilmez_eposta(istemci, hesap, sahte):
 
 def test_yapilandirilmamissa_kapali(istemci, sahte, monkeypatch):
     monkeypatch.setattr(settings.google, "client_secret", "")
+    monkeypatch.setattr(settings.google, "client_id", "")
     istemci.cookies.clear()
-    assert istemci.get("/api/auth/me").json()["google"] is False
+    assert istemci.get("/api/auth/me").json()["google"] is None
+    assert istemci.get("/api/auth/google/nonce").status_code == 404
     assert _hata(istemci.get("/api/auth/google/basla")) == "yapilandirilmamis"
 
 
@@ -230,3 +234,85 @@ def test_farkli_ana_bilgisayardan_baslarsa_donus_adresine_gecer(istemci, sahte):
     """localhost'ta açılan sayfanın çerezi 127.0.0.1'e gitmez; akış dönüş adresinin kökünde başlar."""
     r = istemci.get("http://localhost/api/auth/google/basla")
     assert r.headers["location"] == "http://testserver/api/auth/google/basla?k=1"
+
+
+# --------------------------------------------------------------------------- gizli anahtarsız düğme
+YENI = "pytest-hesapsiz@gmail.com"
+
+
+@pytest.fixture
+def dugme(sahte, monkeypatch):
+    monkeypatch.setattr(settings.google, "client_secret", "")
+    monkeypatch.setattr(settings, "host", "127.0.0.1")
+    monkeypatch.setattr(settings, "auth_enabled", True)
+    return sahte
+
+
+def _dugme_giris(c, sahte, **degisiklik):
+    j = c.get("/api/auth/google/nonce").json()
+    assert j["client_id"] == ISTEMCI
+    sahte.nonce, sahte.degisiklik = j["nonce"], degisiklik
+    return c.post("/api/auth/google/kimlik", json={"credential": _imzala(sahte.govde())})
+
+
+def test_dugme_veri_tabani_yokken_hekim_oturumu_acar(dugme, monkeypatch):
+    monkeypatch.setattr(server, "get_repository", lambda: SimpleNamespace(available=False, last_error="yok"))
+    c = TestClient(app)
+    assert c.get("/api/auth/me").json()["google"] == "dugme"
+    r = _dugme_giris(c, dugme, name="Ayşe  Yılmaz")
+    assert r.status_code == 200 and r.json()["kullanici"] == {"eposta": EPOSTA, "ad": "Ayşe Yılmaz", "rol": "hekim"}
+    assert c.get("/api/auth/me").json()["kullanici"]["rol"] == "hekim"
+    assert not dugme.istekler                                             # belirteç uç noktası hiç çağrılmadı
+
+
+def test_dugme_nonce_cerezi_ve_tek_kullanim(dugme, monkeypatch):
+    monkeypatch.setattr(server, "get_repository", lambda: SimpleNamespace(available=False, last_error="yok"))
+    c = TestClient(app)
+    dugme.nonce = c.get("/api/auth/google/nonce").json()["nonce"]
+    belirtec = {"credential": _imzala(dugme.govde())}
+    assert TestClient(app).post("/api/auth/google/kimlik", json=belirtec).json()["kod"] == "akis"   # başka tarayıcı
+    assert c.post("/api/auth/google/kimlik", json=belirtec).status_code == 200
+    assert c.post("/api/auth/google/kimlik", json=belirtec).json()["kod"] == "akis"                 # tekrar oynatma
+    r = _dugme_giris(c, dugme, nonce="baska")
+    assert r.status_code == 401 and r.json()["kod"] == "dogrulama"
+    c.cookies.set(google_giris.AKIS_COOKIE, google_giris.baslat()[1])                               # kod akışının çerezi
+    assert c.post("/api/auth/google/kimlik", json=belirtec).json()["kod"] == "akis"
+
+
+def test_dugme_disa_acik_sunucuda_kapali(dugme, monkeypatch):
+    monkeypatch.setattr(settings, "host", "0.0.0.0")
+    c = TestClient(app)
+    assert c.get("/api/auth/me").json()["google"] is None
+    assert c.get("/api/auth/google/nonce").status_code == 404
+    assert c.post("/api/auth/google/kimlik", json={"credential": "x"}).status_code == 404
+
+
+def test_gizli_anahtar_varsa_dugme_yolu_kapali(sahte):
+    assert google_giris.yontem() == "kod"
+    assert TestClient(app).post("/api/auth/google/kimlik", json={"credential": "x"}).status_code == 404
+
+
+def test_dugme_yeni_hekim_hesabi_acar_var_olani_korur(istemci, hesap, dugme):
+    def sil():
+        with REPO.conn() as c:
+            c.execute("DELETE FROM kullanici WHERE eposta=%s", (YENI,))
+    sil()
+    try:
+        for _ in range(2):                                                # ikinci giriş aynı hesabı bulur
+            r = _dugme_giris(istemci, dugme, email=YENI, sub="g-yeni", name="Yeni Kişi")
+            assert r.json()["kullanici"] == {"eposta": YENI, "ad": "Yeni Kişi", "rol": "hekim"}
+        assert istemci.get("/api/admin/ozet").status_code == 403
+        # Var olan hesaba, sahibi kesin olmayan adresle bağlanılamaz ve ikinci hesap açılmaz
+        monkey = {"email": YENI, "sub": "g-baska"}
+        assert _dugme_giris(istemci, dugme, **monkey).json()["kod"] == "baska_kimlik"
+    finally:
+        sil()
+
+
+def test_gizli_anahtar_kodda_yok():
+    """Depoya giren kaynaklarda Google gizli anahtarı (GOCSPX-) bulunmamalı."""
+    kok = settings.paths.web_dir.parent
+    for d in ("cardiac_twin", "web", "scripts", "docs"):
+        for p in (kok / d).rglob("*"):
+            if p.suffix in (".py", ".js", ".html", ".md", ".sql", ".json"):
+                assert not re.search(r"GOCSPX-[\w-]{10,}", p.read_text(encoding="utf-8")), p

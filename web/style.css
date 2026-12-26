@@ -160,6 +160,7 @@ code { font: 15px Consolas, monospace; }
 .giris form { display: grid; gap: 14px; margin: 22px 0 12px; }
 .giris button { justify-self: start; }
 .giris .ayrac { margin: 18px 0 12px; font-size: 15px; color: var(--soluk); }
+.giris #gDugme { min-height: 40px; margin-bottom: 14px; }
 .giris .google { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 7px 14px; background: #fff; border: 1px solid #747775; border-radius: 3px; color: #1f1f1f; font-weight: 500; text-decoration: none; }
 .giris .google:hover { border-color: var(--murekkep); }
 

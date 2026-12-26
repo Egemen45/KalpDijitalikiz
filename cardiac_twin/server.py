@@ -12,6 +12,7 @@ import decimal
 import json
 import logging
 import math
+import secrets
 import time
 import uuid
 
@@ -333,12 +334,14 @@ async def api_drug_state(request: Request):
 
 async def index(request: Request):
     # no-cache: arayüz güncellendiğinde tarayıcı eski sayfayı göstermesin (JS/CSS ?v= ile sürümlenir)
-    return FileResponse(settings.paths.web_dir / "index.html", headers={"Cache-Control": "no-cache"})
+    return FileResponse(settings.paths.web_dir / "index.html", headers={
+        "Cache-Control": "no-cache",
+        "Referrer-Policy": "no-referrer-when-downgrade"})      # Google düğmesi http://localhost'ta bunu ister
 
 
 # --------------------------------------------------------------------------- kimlik doğrulama
 AÇIK_YOLLAR = ("/", "/favicon.ico", "/api/auth/login", "/api/auth/me", "/api/status",
-               google_giris.BASLA_YOLU, google_giris.DONUS_YOLU)
+               google_giris.BASLA_YOLU, google_giris.DONUS_YOLU, google_giris.NONCE_YOLU, google_giris.KIMLIK_YOLU)
 
 
 def kullanici(request: Request) -> dict:
@@ -479,6 +482,70 @@ async def api_google_donus(request: Request):
     return y
 
 
+GOOGLE_RED = {"yapilandirilmamis": 404, "ulasilamadi": 502, "vt_hata": 500}      # diğer kodlar 401
+
+
+def _google_red(kod: str) -> Response:
+    y = J({"error": "Google ile giriş tamamlanamadı.", "kod": kod}, GOOGLE_RED.get(kod, 401))
+    y.delete_cookie(google_giris.AKIS_COOKIE, path=google_giris.COOKIE_YOLU)       # nonce tek kullanımlıktır
+    return y
+
+
+async def api_google_nonce(request: Request):
+    """Gizli anahtarsız Google düğmesi, 1. adım: istemci kimliği ve bu tarayıcıya bağlı nonce."""
+    if google_giris.yontem() != "dugme":
+        return _google_red("yapilandirilmamis")
+    nonce, akis = google_giris.dugme_baslat()
+    y = J({"client_id": settings.google.client_id, "nonce": nonce})
+    y.headers["Cache-Control"] = "no-store"
+    y.set_cookie(google_giris.AKIS_COOKIE, akis, httponly=True, samesite="strict", secure=bool(settings.https),
+                 max_age=google_giris.AKIS_OMRU_SN, path=google_giris.COOKIE_YOLU)
+    return y
+
+
+def _google_yerel_hesap(repo, kim: dict) -> dict:
+    """Hesabı bulur; yoksa hekim olarak açar. Var olan hesaba bağlanma kuralları kod akışıyla aynıdır."""
+    k = repo.google_giris(kim["sub"], kim["eposta"], kim["eposta_guvenilir"])
+    if k["durum"] == "hesap_yok":
+        repo.google_hesap_ac(kim["sub"], kim["eposta"], kim["ad"], kimlik.parola_ozeti(secrets.token_urlsafe(32)))
+        k = repo.google_giris(kim["sub"], kim["eposta"], kim["eposta_guvenilir"])
+        k["yeni_baglanti"] = True
+    return k
+
+
+async def api_google_kimlik(request: Request):
+    """Gizli anahtarsız Google düğmesi, 2. adım: kimlik belirteci doğrulanır, uygulama oturumu açılır."""
+    if google_giris.yontem() != "dugme":
+        return _google_red("yapilandirilmamis")
+    b = await _body(request)
+    repo = get_repository()
+    try:
+        kim = await asyncio.to_thread(google_giris.dugme_tamamla, str(b.get("credential") or ""),
+                                      request.cookies.get(google_giris.AKIS_COOKIE) or "")
+        if repo.available:
+            k = await asyncio.to_thread(_google_yerel_hesap, repo, kim)
+        else:                                   # veri tabanı yok: hesap saklanamaz, yalnızca bu oturum açılır
+            k = {"durum": "tamam", "eposta": kim["eposta"], "ad_soyad": kim["ad"], "rol_kodu": "hekim"}
+    except google_giris.GoogleHata as e:
+        log.warning("Google girişi tamamlanamadı [%s]: %s", e.kod, e)
+        return _google_red(e.kod)
+    except Exception as e:  # noqa: BLE001
+        if not psycopg_hatasi(e):
+            raise
+        db_errors.isle(e, "google_giris")
+        return _google_red("vt_hata")
+    if k["durum"] != "tamam":
+        repo.submit("audit", "google_giris_red", {"neden": k["durum"]})
+        return _google_red(k["durum"])
+    if repo.available:
+        repo.submit("audit", "giris", {"eposta": k["eposta"], "rol": k["rol_kodu"], "yontem": "google-dugme",
+                                       "yeni_baglanti": k["yeni_baglanti"]}, k["eposta"])
+    y = J({"ok": True, "kullanici": {"eposta": k["eposta"], "ad": k["ad_soyad"], "rol": k["rol_kodu"]}})
+    kimlik.cerez_ayarla(y, kimlik.token_uret(k["eposta"], k["ad_soyad"], k["rol_kodu"]))
+    y.delete_cookie(google_giris.AKIS_COOKIE, path=google_giris.COOKIE_YOLU)
+    return y
+
+
 async def api_logout(request: Request):
     """FG-40: çıkış – token kara listeye alınır, çerez silinir."""
     p = request.scope.get("kullanici")
@@ -502,8 +569,8 @@ async def api_me(request: Request):
                                                 "rol": "yonetici"}, "auth": False})
     p = request.scope.get("kullanici")
     if not p:
-        return J({"oturum": False, "auth": True, "google": settings.google.hazir}, 401)
-    return J({"oturum": True, "auth": True, "google": settings.google.hazir,
+        return J({"oturum": False, "auth": True, "google": google_giris.yontem()}, 401)
+    return J({"oturum": True, "auth": True, "google": google_giris.yontem(),
               "kullanici": {"eposta": p["sub"], "ad": p.get("ad"), "rol": p["rol"]},
               "islemsizlik_sn": kimlik.ISLEMSIZLIK_SN})
 
@@ -1100,6 +1167,8 @@ routes = [
     Route("/api/auth/login", api_login, methods=["POST"]),
     Route(google_giris.BASLA_YOLU, api_google_basla),
     Route(google_giris.DONUS_YOLU, api_google_donus),
+    Route(google_giris.NONCE_YOLU, api_google_nonce),
+    Route(google_giris.KIMLIK_YOLU, api_google_kimlik, methods=["POST"]),
     Route("/api/auth/logout", api_logout, methods=["POST"]),
     Route("/api/auth/me", api_me),
     # --- hekim kararı ve senaryolar (FG-30, VTG-21/22/23/30)

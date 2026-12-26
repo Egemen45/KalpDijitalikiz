@@ -48,7 +48,7 @@ PAGES.ana = {
     $("panel").onclose = () => { if ($("panel").open) return; A.panel = null; $("panelIc").innerHTML = ""; };   // olay gecikmeli gelir; bu arada başka panel açılmış olabilir
     $("panel").onclick = (e) => { if (e.target === $("panel")) $("panel").close(); };     // dışına tıklayınca kapanır
     A.kalpCiz = null; A.serit = {};
-    import("/static/kalp.js?v=23").then((m) => m.kalpKur($("kalp"))).then((ciz) => { if (S.sayfa === "ana") A.kalpCiz = ciz; })
+    import("/static/kalp.js?v=24").then((m) => m.kalpKur($("kalp"))).then((ciz) => { if (S.sayfa === "ana") A.kalpCiz = ciz; })
       .catch((e) => { console.error(e); A.kalpHata = true; if (has("kalp")) $("kalp").innerHTML = `<div class="kalpYedek"><i id="kalpNokta"></i><p>3B kalp bu tarayıcıda açılamadı. Nokta, kalbin atımlarını gösteriyor.</p></div>`; });
   },
   birak() { A.kalpCiz = null; A.panel = null; },
