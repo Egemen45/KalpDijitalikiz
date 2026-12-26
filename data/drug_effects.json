@@ -1,0 +1,778 @@
+{
+ "version": "1.0.0",
+ "source": "ECGRDVQ (FDA; PhysioNet) – SCR-002.Clinical.Data.csv core-lab RR/QT ölçümleri",
+ "method": "Gönüllü bazında eşleştirilmiş plasebo düzeltmeli değişim (ΔΔ), Fridericia QTcF; 3'lü EKG ortalaması; değerler gönüllüler arası ortalama ± SD",
+ "subjects": 22,
+ "drugs": {
+  "dofetilid": {
+   "name": "Dofetilid",
+   "source_name": "Dofetilide",
+   "note": "Antiaritmik (sınıf III); hERG kanal blokajı – belirgin QT uzaması",
+   "dose": "500 ug",
+   "peak_ddqtcf_ms": 79.1,
+   "peak_h": 2.5,
+   "points": [
+    {
+     "h": 0.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": 0.0,
+     "n": 22
+    },
+    {
+     "h": 0.5,
+     "ddqtcf_ms": 5.98,
+     "ddqtcf_sd": 10.89,
+     "ddhr_bpm": 1.34,
+     "ddhr_sd": 4.44,
+     "dqtcf_ms": -2.29,
+     "n": 22
+    },
+    {
+     "h": 1.0,
+     "ddqtcf_ms": 24.35,
+     "ddqtcf_sd": 19.71,
+     "ddhr_bpm": 0.61,
+     "ddhr_sd": 7.42,
+     "dqtcf_ms": 18.93,
+     "n": 22
+    },
+    {
+     "h": 1.5,
+     "ddqtcf_ms": 45.11,
+     "ddqtcf_sd": 22.73,
+     "ddhr_bpm": 0.56,
+     "ddhr_sd": 7.41,
+     "dqtcf_ms": 39.69,
+     "n": 22
+    },
+    {
+     "h": 2.0,
+     "ddqtcf_ms": 62.28,
+     "ddqtcf_sd": 23.48,
+     "ddhr_bpm": -0.43,
+     "ddhr_sd": 5.56,
+     "dqtcf_ms": 59.99,
+     "n": 22
+    },
+    {
+     "h": 2.5,
+     "ddqtcf_ms": 79.1,
+     "ddqtcf_sd": 22.64,
+     "ddhr_bpm": -0.04,
+     "ddhr_sd": 5.8,
+     "dqtcf_ms": 75.04,
+     "n": 22
+    },
+    {
+     "h": 3.0,
+     "ddqtcf_ms": 70.86,
+     "ddqtcf_sd": 22.96,
+     "ddhr_bpm": -0.72,
+     "ddhr_sd": 6.39,
+     "dqtcf_ms": 65.01,
+     "n": 22
+    },
+    {
+     "h": 3.5,
+     "ddqtcf_ms": 59.23,
+     "ddqtcf_sd": 16.37,
+     "ddhr_bpm": -1.18,
+     "ddhr_sd": 7.34,
+     "dqtcf_ms": 49.8,
+     "n": 22
+    },
+    {
+     "h": 4.0,
+     "ddqtcf_ms": 57.32,
+     "ddqtcf_sd": 18.43,
+     "ddhr_bpm": -0.58,
+     "ddhr_sd": 7.62,
+     "dqtcf_ms": 49.56,
+     "n": 22
+    },
+    {
+     "h": 5.0,
+     "ddqtcf_ms": 48.91,
+     "ddqtcf_sd": 15.78,
+     "ddhr_bpm": -0.39,
+     "ddhr_sd": 6.26,
+     "dqtcf_ms": 39.52,
+     "n": 22
+    },
+    {
+     "h": 6.0,
+     "ddqtcf_ms": 41.66,
+     "ddqtcf_sd": 11.86,
+     "ddhr_bpm": 0.11,
+     "ddhr_sd": 8.3,
+     "dqtcf_ms": 34.25,
+     "n": 22
+    },
+    {
+     "h": 7.0,
+     "ddqtcf_ms": 37.81,
+     "ddqtcf_sd": 11.38,
+     "ddhr_bpm": 0.99,
+     "ddhr_sd": 8.95,
+     "dqtcf_ms": 28.45,
+     "n": 22
+    },
+    {
+     "h": 8.0,
+     "ddqtcf_ms": 31.78,
+     "ddqtcf_sd": 15.37,
+     "ddhr_bpm": 0.49,
+     "ddhr_sd": 9.94,
+     "dqtcf_ms": 22.28,
+     "n": 22
+    },
+    {
+     "h": 12.0,
+     "ddqtcf_ms": 18.5,
+     "ddqtcf_sd": 11.36,
+     "ddhr_bpm": 0.9,
+     "ddhr_sd": 6.02,
+     "dqtcf_ms": 5.41,
+     "n": 22
+    },
+    {
+     "h": 14.0,
+     "ddqtcf_ms": 14.56,
+     "ddqtcf_sd": 10.73,
+     "ddhr_bpm": 0.91,
+     "ddhr_sd": 5.43,
+     "dqtcf_ms": 2.41,
+     "n": 22
+    },
+    {
+     "h": 24.0,
+     "ddqtcf_ms": 4.48,
+     "ddqtcf_sd": 10.87,
+     "ddhr_bpm": 2.45,
+     "ddhr_sd": 6.22,
+     "dqtcf_ms": -0.55,
+     "n": 22
+    }
+   ]
+  },
+  "kinidin": {
+   "name": "Kinidin sülfat",
+   "source_name": "Quinidine Sulph",
+   "note": "Antiaritmik (sınıf IA); QT uzaması + kalp hızı artışı",
+   "dose": "400 mg",
+   "peak_ddqtcf_ms": 78.37,
+   "peak_h": 2.0,
+   "points": [
+    {
+     "h": 0.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": 0.0,
+     "n": 21
+    },
+    {
+     "h": 0.5,
+     "ddqtcf_ms": 33.66,
+     "ddqtcf_sd": 25.28,
+     "ddhr_bpm": 5.18,
+     "ddhr_sd": 9.81,
+     "dqtcf_ms": 25.57,
+     "n": 21
+    },
+    {
+     "h": 1.0,
+     "ddqtcf_ms": 66.91,
+     "ddqtcf_sd": 27.47,
+     "ddhr_bpm": 9.38,
+     "ddhr_sd": 11.11,
+     "dqtcf_ms": 61.7,
+     "n": 21
+    },
+    {
+     "h": 1.5,
+     "ddqtcf_ms": 69.76,
+     "ddqtcf_sd": 18.07,
+     "ddhr_bpm": 9.66,
+     "ddhr_sd": 7.98,
+     "dqtcf_ms": 64.55,
+     "n": 21
+    },
+    {
+     "h": 2.0,
+     "ddqtcf_ms": 78.37,
+     "ddqtcf_sd": 19.22,
+     "ddhr_bpm": 9.16,
+     "ddhr_sd": 6.7,
+     "dqtcf_ms": 76.27,
+     "n": 21
+    },
+    {
+     "h": 2.5,
+     "ddqtcf_ms": 71.46,
+     "ddqtcf_sd": 20.83,
+     "ddhr_bpm": 6.58,
+     "ddhr_sd": 5.78,
+     "dqtcf_ms": 67.55,
+     "n": 21
+    },
+    {
+     "h": 3.0,
+     "ddqtcf_ms": 72.3,
+     "ddqtcf_sd": 23.22,
+     "ddhr_bpm": 5.67,
+     "ddhr_sd": 8.25,
+     "dqtcf_ms": 66.38,
+     "n": 21
+    },
+    {
+     "h": 3.5,
+     "ddqtcf_ms": 60.56,
+     "ddqtcf_sd": 16.44,
+     "ddhr_bpm": 5.45,
+     "ddhr_sd": 6.6,
+     "dqtcf_ms": 51.03,
+     "n": 21
+    },
+    {
+     "h": 4.0,
+     "ddqtcf_ms": 57.55,
+     "ddqtcf_sd": 16.37,
+     "ddhr_bpm": 4.97,
+     "ddhr_sd": 6.71,
+     "dqtcf_ms": 49.9,
+     "n": 21
+    },
+    {
+     "h": 5.0,
+     "ddqtcf_ms": 52.78,
+     "ddqtcf_sd": 17.78,
+     "ddhr_bpm": 4.96,
+     "ddhr_sd": 5.47,
+     "dqtcf_ms": 43.34,
+     "n": 21
+    },
+    {
+     "h": 6.0,
+     "ddqtcf_ms": 48.12,
+     "ddqtcf_sd": 17.61,
+     "ddhr_bpm": 5.99,
+     "ddhr_sd": 7.28,
+     "dqtcf_ms": 41.36,
+     "n": 21
+    },
+    {
+     "h": 7.0,
+     "ddqtcf_ms": 41.79,
+     "ddqtcf_sd": 15.65,
+     "ddhr_bpm": 4.57,
+     "ddhr_sd": 6.95,
+     "dqtcf_ms": 32.91,
+     "n": 21
+    },
+    {
+     "h": 8.0,
+     "ddqtcf_ms": 38.97,
+     "ddqtcf_sd": 14.8,
+     "ddhr_bpm": 2.75,
+     "ddhr_sd": 8.46,
+     "dqtcf_ms": 29.53,
+     "n": 21
+    },
+    {
+     "h": 12.0,
+     "ddqtcf_ms": 25.17,
+     "ddqtcf_sd": 12.85,
+     "ddhr_bpm": 1.01,
+     "ddhr_sd": 5.63,
+     "dqtcf_ms": 12.31,
+     "n": 21
+    },
+    {
+     "h": 14.0,
+     "ddqtcf_ms": 21.1,
+     "ddqtcf_sd": 13.68,
+     "ddhr_bpm": 1.78,
+     "ddhr_sd": 4.13,
+     "dqtcf_ms": 9.22,
+     "n": 21
+    },
+    {
+     "h": 24.0,
+     "ddqtcf_ms": 7.26,
+     "ddqtcf_sd": 12.16,
+     "ddhr_bpm": 3.22,
+     "ddhr_sd": 6.27,
+     "dqtcf_ms": 2.2,
+     "n": 21
+    }
+   ]
+  },
+  "ranolazin": {
+   "name": "Ranolazin",
+   "source_name": "Ranolazine",
+   "note": "Antianginal; hafif QT etkisi",
+   "dose": "1500 mg",
+   "peak_ddqtcf_ms": 12.57,
+   "peak_h": 7.0,
+   "points": [
+    {
+     "h": 0.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": 0.0,
+     "n": 22
+    },
+    {
+     "h": 0.5,
+     "ddqtcf_ms": 2.51,
+     "ddqtcf_sd": 9.25,
+     "ddhr_bpm": 1.12,
+     "ddhr_sd": 5.2,
+     "dqtcf_ms": -5.77,
+     "n": 22
+    },
+    {
+     "h": 1.0,
+     "ddqtcf_ms": 3.76,
+     "ddqtcf_sd": 10.33,
+     "ddhr_bpm": 1.68,
+     "ddhr_sd": 6.39,
+     "dqtcf_ms": -1.66,
+     "n": 22
+    },
+    {
+     "h": 1.5,
+     "ddqtcf_ms": 6.75,
+     "ddqtcf_sd": 8.47,
+     "ddhr_bpm": 2.28,
+     "ddhr_sd": 6.3,
+     "dqtcf_ms": 1.34,
+     "n": 22
+    },
+    {
+     "h": 2.0,
+     "ddqtcf_ms": 7.39,
+     "ddqtcf_sd": 9.38,
+     "ddhr_bpm": 3.02,
+     "ddhr_sd": 5.65,
+     "dqtcf_ms": 5.1,
+     "n": 22
+    },
+    {
+     "h": 2.5,
+     "ddqtcf_ms": 9.4,
+     "ddqtcf_sd": 12.55,
+     "ddhr_bpm": 2.55,
+     "ddhr_sd": 5.13,
+     "dqtcf_ms": 5.33,
+     "n": 22
+    },
+    {
+     "h": 3.0,
+     "ddqtcf_ms": 9.28,
+     "ddqtcf_sd": 12.97,
+     "ddhr_bpm": 1.87,
+     "ddhr_sd": 6.87,
+     "dqtcf_ms": 3.43,
+     "n": 22
+    },
+    {
+     "h": 3.5,
+     "ddqtcf_ms": 7.73,
+     "ddqtcf_sd": 15.61,
+     "ddhr_bpm": 1.81,
+     "ddhr_sd": 6.83,
+     "dqtcf_ms": -1.7,
+     "n": 22
+    },
+    {
+     "h": 4.0,
+     "ddqtcf_ms": 11.2,
+     "ddqtcf_sd": 15.03,
+     "ddhr_bpm": 3.33,
+     "ddhr_sd": 7.23,
+     "dqtcf_ms": 3.44,
+     "n": 22
+    },
+    {
+     "h": 5.0,
+     "ddqtcf_ms": 9.24,
+     "ddqtcf_sd": 15.35,
+     "ddhr_bpm": 1.93,
+     "ddhr_sd": 6.32,
+     "dqtcf_ms": -0.15,
+     "n": 22
+    },
+    {
+     "h": 6.0,
+     "ddqtcf_ms": 9.98,
+     "ddqtcf_sd": 13.96,
+     "ddhr_bpm": 4.25,
+     "ddhr_sd": 7.57,
+     "dqtcf_ms": 2.57,
+     "n": 22
+    },
+    {
+     "h": 7.0,
+     "ddqtcf_ms": 12.57,
+     "ddqtcf_sd": 16.42,
+     "ddhr_bpm": 3.66,
+     "ddhr_sd": 8.16,
+     "dqtcf_ms": 3.21,
+     "n": 22
+    },
+    {
+     "h": 8.0,
+     "ddqtcf_ms": 9.09,
+     "ddqtcf_sd": 16.03,
+     "ddhr_bpm": 1.86,
+     "ddhr_sd": 9.67,
+     "dqtcf_ms": -0.4,
+     "n": 22
+    },
+    {
+     "h": 12.0,
+     "ddqtcf_ms": 7.55,
+     "ddqtcf_sd": 13.05,
+     "ddhr_bpm": 2.61,
+     "ddhr_sd": 7.06,
+     "dqtcf_ms": -5.54,
+     "n": 22
+    },
+    {
+     "h": 14.0,
+     "ddqtcf_ms": 9.21,
+     "ddqtcf_sd": 14.13,
+     "ddhr_bpm": 1.01,
+     "ddhr_sd": 4.88,
+     "dqtcf_ms": -2.94,
+     "n": 22
+    },
+    {
+     "h": 24.0,
+     "ddqtcf_ms": 3.3,
+     "ddqtcf_sd": 14.47,
+     "ddhr_bpm": 2.29,
+     "ddhr_sd": 7.51,
+     "dqtcf_ms": -1.73,
+     "n": 22
+    }
+   ]
+  },
+  "verapamil": {
+   "name": "Verapamil HCl",
+   "source_name": "Verapamil HCL",
+   "note": "Kalsiyum kanal blokeri; QT etkisi ihmal edilebilir",
+   "dose": "120 mg",
+   "peak_ddqtcf_ms": 4.97,
+   "peak_h": 1.0,
+   "points": [
+    {
+     "h": 0.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": 0.0,
+     "n": 22
+    },
+    {
+     "h": 0.5,
+     "ddqtcf_ms": 2.26,
+     "ddqtcf_sd": 7.84,
+     "ddhr_bpm": 7.22,
+     "ddhr_sd": 6.16,
+     "dqtcf_ms": -6.01,
+     "n": 22
+    },
+    {
+     "h": 1.0,
+     "ddqtcf_ms": 4.97,
+     "ddqtcf_sd": 10.79,
+     "ddhr_bpm": 9.33,
+     "ddhr_sd": 5.78,
+     "dqtcf_ms": -0.45,
+     "n": 22
+    },
+    {
+     "h": 1.5,
+     "ddqtcf_ms": 0.94,
+     "ddqtcf_sd": 8.49,
+     "ddhr_bpm": 7.23,
+     "ddhr_sd": 7.18,
+     "dqtcf_ms": -4.47,
+     "n": 22
+    },
+    {
+     "h": 2.0,
+     "ddqtcf_ms": 3.42,
+     "ddqtcf_sd": 9.3,
+     "ddhr_bpm": 5.35,
+     "ddhr_sd": 5.56,
+     "dqtcf_ms": 1.14,
+     "n": 22
+    },
+    {
+     "h": 2.5,
+     "ddqtcf_ms": 4.82,
+     "ddqtcf_sd": 11.91,
+     "ddhr_bpm": 2.13,
+     "ddhr_sd": 6.12,
+     "dqtcf_ms": 0.76,
+     "n": 22
+    },
+    {
+     "h": 3.0,
+     "ddqtcf_ms": 3.33,
+     "ddqtcf_sd": 11.14,
+     "ddhr_bpm": 0.29,
+     "ddhr_sd": 6.07,
+     "dqtcf_ms": -2.52,
+     "n": 22
+    },
+    {
+     "h": 3.5,
+     "ddqtcf_ms": 3.74,
+     "ddqtcf_sd": 11.47,
+     "ddhr_bpm": -0.29,
+     "ddhr_sd": 7.83,
+     "dqtcf_ms": -5.69,
+     "n": 22
+    },
+    {
+     "h": 4.0,
+     "ddqtcf_ms": 3.9,
+     "ddqtcf_sd": 12.45,
+     "ddhr_bpm": 0.75,
+     "ddhr_sd": 7.35,
+     "dqtcf_ms": -3.86,
+     "n": 22
+    },
+    {
+     "h": 5.0,
+     "ddqtcf_ms": 3.08,
+     "ddqtcf_sd": 13.56,
+     "ddhr_bpm": 0.53,
+     "ddhr_sd": 5.53,
+     "dqtcf_ms": -6.31,
+     "n": 22
+    },
+    {
+     "h": 6.0,
+     "ddqtcf_ms": 2.34,
+     "ddqtcf_sd": 13.48,
+     "ddhr_bpm": 0.28,
+     "ddhr_sd": 6.82,
+     "dqtcf_ms": -5.08,
+     "n": 22
+    },
+    {
+     "h": 7.0,
+     "ddqtcf_ms": 3.87,
+     "ddqtcf_sd": 13.91,
+     "ddhr_bpm": 0.43,
+     "ddhr_sd": 7.41,
+     "dqtcf_ms": -5.49,
+     "n": 22
+    },
+    {
+     "h": 8.0,
+     "ddqtcf_ms": 2.53,
+     "ddqtcf_sd": 11.84,
+     "ddhr_bpm": -1.95,
+     "ddhr_sd": 9.12,
+     "dqtcf_ms": -6.96,
+     "n": 22
+    },
+    {
+     "h": 12.0,
+     "ddqtcf_ms": 3.33,
+     "ddqtcf_sd": 11.12,
+     "ddhr_bpm": -0.77,
+     "ddhr_sd": 6.69,
+     "dqtcf_ms": -9.75,
+     "n": 22
+    },
+    {
+     "h": 14.0,
+     "ddqtcf_ms": 3.65,
+     "ddqtcf_sd": 12.33,
+     "ddhr_bpm": -0.69,
+     "ddhr_sd": 7.2,
+     "dqtcf_ms": -8.5,
+     "n": 22
+    },
+    {
+     "h": 24.0,
+     "ddqtcf_ms": -1.88,
+     "ddqtcf_sd": 10.75,
+     "ddhr_bpm": 2.21,
+     "ddhr_sd": 5.75,
+     "dqtcf_ms": -6.91,
+     "n": 22
+    }
+   ]
+  },
+  "plasebo": {
+   "name": "Plasebo",
+   "source_name": "Placebo",
+   "note": "Etkisiz madde – negatif kontrol (beklenen değişim 0)",
+   "dose": null,
+   "peak_ddqtcf_ms": 0.0,
+   "peak_h": 0.0,
+   "points": [
+    {
+     "h": 0.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": 0.0,
+     "n": 22
+    },
+    {
+     "h": 0.5,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -8.28,
+     "n": 22
+    },
+    {
+     "h": 1.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -5.43,
+     "n": 22
+    },
+    {
+     "h": 1.5,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -5.42,
+     "n": 22
+    },
+    {
+     "h": 2.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -2.28,
+     "n": 22
+    },
+    {
+     "h": 2.5,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -4.07,
+     "n": 22
+    },
+    {
+     "h": 3.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -5.85,
+     "n": 22
+    },
+    {
+     "h": 3.5,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -9.42,
+     "n": 22
+    },
+    {
+     "h": 4.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -7.76,
+     "n": 22
+    },
+    {
+     "h": 5.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -9.39,
+     "n": 22
+    },
+    {
+     "h": 6.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -7.41,
+     "n": 22
+    },
+    {
+     "h": 7.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -9.36,
+     "n": 22
+    },
+    {
+     "h": 8.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -9.49,
+     "n": 22
+    },
+    {
+     "h": 12.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -13.09,
+     "n": 22
+    },
+    {
+     "h": 14.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -12.15,
+     "n": 22
+    },
+    {
+     "h": 24.0,
+     "ddqtcf_ms": 0.0,
+     "ddqtcf_sd": 0.0,
+     "ddhr_bpm": 0.0,
+     "ddhr_sd": 0.0,
+     "dqtcf_ms": -5.03,
+     "n": 22
+    }
+   ]
+  }
+ }
+}

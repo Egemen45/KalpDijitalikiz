@@ -1,0 +1,33 @@
+{
+ "version": "1.0.0",
+ "archive_size": 1635,
+ "k": 10,
+ "method": "gönüllü bazında birini-dışarıda-bırak; değişim vektörü ΔΔz (plasebo düzeltmeli)",
+ "top1_similarity_percentiles": {
+  "1": 0.5919,
+  "5": 0.8102,
+  "25": 0.9273,
+  "50": 0.9589,
+  "75": 0.9748,
+  "95": 0.988
+ },
+ "low_similarity_threshold": 0.8102,
+ "drug_precision_at_k": 0.3929,
+ "random_baseline_precision": 0.2013,
+ "strong_effect_precision_at_k": 0.4922,
+ "strong_effect_majority_hit_rate": 0.5988,
+ "strong_effect_definition": "dofetilid/kinidin, 1–5. saat",
+ "per_drug_precision_at_k": {
+  "dofetilid": 0.3548,
+  "kinidin": 0.4022,
+  "plasebo": 0.73,
+  "ranolazin": 0.2609,
+  "verapamil": 0.217
+ },
+ "algorithm_ddqtcf_vs_corelab": {
+  "pearson_r": 0.77,
+  "mae_ms": 8.4,
+  "bias_ms": -2.37,
+  "note": "Gönüllü × ilaç × saat düzeyinde plasebo düzeltmeli ΔΔQTcF; algoritma vs core-lab"
+ }
+}

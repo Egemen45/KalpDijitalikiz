@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalp Dijital İkizi</title>
+<link rel="preload" href="/static/vendor/haskoy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v=23">
+<script type="importmap">{ "imports": { "three": "/static/vendor/three.module.js?v=23" } }</script>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="#/ana">Kalp Dijital İkizi</a>
+  <div id="hastaAlani" class="hastaAlani" hidden>
+    <strong id="hastaAdi"></strong>
+    <button id="btnHasta">Hasta seç</button>
+    <button id="btnOynat" hidden>Durdur</button>
+    <button id="btnIlac" hidden>İlaç ver</button>
+  </div>
+  <nav id="nav" aria-label="Sayfalar"></nav>
+</header>
+<p id="simBant" class="bant" hidden></p>
+<p id="mesaj" class="bant" role="status" hidden></p>
+<main id="view"></main>
+<footer class="alt"><span>Kayıtlı veridir, canlı hasta değildir. Hasta adları uydurmadır. Bu sistem teşhis koymaz.</span><span id="durum" role="status"></span></footer>
+
+<script src="/static/app.js?v=23"></script>
+<script src="/static/sozluk.js?v=23"></script>
+<script src="/static/ekg.js?v=23"></script>
+<script src="/static/pages/ana.js?v=23"></script>
+<script src="/static/pages/ilac.js?v=23"></script>
+<script src="/static/pages/olaylar.js?v=23"></script>
+<script src="/static/pages/sorgular.js?v=23"></script>
+<script src="/static/pages/dogrulama.js?v=23"></script>
+<script src="/static/pages/yonetim.js?v=23"></script>
+<script src="/static/pages/kaynaklar.js?v=23"></script>
+<script src="/static/pages/giris.js?v=23"></script>
+<script>init();</script>
+</body>
+</html>

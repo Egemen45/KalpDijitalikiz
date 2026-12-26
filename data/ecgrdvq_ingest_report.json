@@ -1,0 +1,42 @@
+{
+ "total": 5232,
+ "processed": 5232,
+ "skipped": [],
+ "seconds": 158.4,
+ "reference": "ECGRDVQ core-lab (SCR-002.Clinical.Data.csv); algoritma: cardiac_twin.analyze_segment, 60 Hz çentik",
+ "validation": {
+  "HR_bpm": {
+   "n": 5232,
+   "bias": 0.28,
+   "mae": 0.37,
+   "sd": 3.23,
+   "pearson_r": 0.945,
+   "abs_err_gt_50ms_pct": 0.19
+  },
+  "QRS_ms": {
+   "n": 5223,
+   "bias": -10.18,
+   "mae": 11.54,
+   "sd": 10.84,
+   "pearson_r": 0.335,
+   "abs_err_gt_50ms_pct": 0.02
+  },
+  "QT_ms": {
+   "n": 5219,
+   "bias": -15.5,
+   "mae": 18.33,
+   "sd": 20.69,
+   "pearson_r": 0.816,
+   "abs_err_gt_50ms_pct": 1.59
+  },
+  "QTcF_ms": {
+   "n": 5219,
+   "bias": -15.17,
+   "mae": 19.23,
+   "sd": 24.47,
+   "pearson_r": 0.769,
+   "abs_err_gt_50ms_pct": 1.88
+  },
+  "qt_missing_rate": 0.0
+ }
+}

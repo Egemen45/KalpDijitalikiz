@@ -1,0 +1,545 @@
+{
+ "aciklama": "Arayüzün sade dil sözlüğü. sade: tıp bilgisi olmayanlar için; tip: tıptaki adı. Bir hekim gözden geçirmemiştir; teşhis metni değildir.",
+ "tani": {
+  "NORM": {
+   "sade": "Kalbin elektriği olağan çalışıyor",
+   "tip": "normal EKG"
+  },
+  "SR": {
+   "sade": "Kalbin doğal ritmi, düzenli",
+   "tip": "sinüs ritmi"
+  },
+  "SARRH": {
+   "sade": "Atımların arası hafifçe değişiyor, çoğu zaman zararsızdır",
+   "tip": "sinüs aritmisi"
+  },
+  "STACH": {
+   "sade": "Kalp doğal ritminde ama hızlı atıyor",
+   "tip": "sinüs taşikardisi"
+  },
+  "SBRAD": {
+   "sade": "Kalp doğal ritminde ama yavaş atıyor",
+   "tip": "sinüs bradikardisi"
+  },
+  "AFIB": {
+   "sade": "Kulakçıklar titreşiyor, atımlar düzensiz geliyor",
+   "tip": "atriyal fibrilasyon"
+  },
+  "AFLT": {
+   "sade": "Kulakçıklar çok hızlı ve düzenli çırpınıyor",
+   "tip": "atriyal flutter"
+  },
+  "SVARR": {
+   "sade": "Karıncıkların üstünden kaynaklanan bir ritim bozukluğu var",
+   "tip": "supraventriküler aritmi"
+  },
+  "SVTAC": {
+   "sade": "Karıncıkların üstünden başlayan hızlı ritim",
+   "tip": "supraventriküler taşikardi"
+  },
+  "PSVT": {
+   "sade": "Birden başlayıp birden biten hızlı ritim nöbeti",
+   "tip": "paroksismal supraventriküler taşikardi"
+  },
+  "PACE": {
+   "sade": "Ritmi kalp pili yönetiyor",
+   "tip": "kalp pili ritmi"
+  },
+  "BIGU": {
+   "sade": "Her normal atımı bir erken atım izliyor",
+   "tip": "bigemine ritim"
+  },
+  "TRIGU": {
+   "sade": "Her iki normal atımı bir erken atım izliyor",
+   "tip": "trigemine ritim"
+  },
+  "PVC": {
+   "sade": "Karıncıklardan sırası gelmeden doğan erken atımlar var",
+   "tip": "ventriküler erken vuru"
+  },
+  "PAC": {
+   "sade": "Kulakçıklardan sırası gelmeden doğan erken atımlar var",
+   "tip": "atriyal erken vuru"
+  },
+  "PRC(S)": {
+   "sade": "Sırası gelmeden doğan erken atımlar var",
+   "tip": "erken vuru"
+  },
+  "IMI": {
+   "sade": "Kalbin alt duvarında krize bağlı hasar izi",
+   "tip": "alt duvar miyokard enfarktüsü"
+  },
+  "ASMI": {
+   "sade": "Kalbin ön duvarında ve ara bölmesinde krize bağlı hasar izi",
+   "tip": "anteroseptal miyokard enfarktüsü"
+  },
+  "AMI": {
+   "sade": "Kalbin ön duvarında krize bağlı hasar izi",
+   "tip": "ön duvar miyokard enfarktüsü"
+  },
+  "ALMI": {
+   "sade": "Kalbin ön ve yan duvarında krize bağlı hasar izi",
+   "tip": "anterolateral miyokard enfarktüsü"
+  },
+  "ILMI": {
+   "sade": "Kalbin alt ve yan duvarında krize bağlı hasar izi",
+   "tip": "inferolateral miyokard enfarktüsü"
+  },
+  "LMI": {
+   "sade": "Kalbin yan duvarında krize bağlı hasar izi",
+   "tip": "yan duvar miyokard enfarktüsü"
+  },
+  "IPLMI": {
+   "sade": "Kalbin alt, arka ve yan duvarında krize bağlı hasar izi",
+   "tip": "inferoposterolateral miyokard enfarktüsü"
+  },
+  "IPMI": {
+   "sade": "Kalbin alt ve arka duvarında krize bağlı hasar izi",
+   "tip": "inferoposterior miyokard enfarktüsü"
+  },
+  "PMI": {
+   "sade": "Kalbin arka duvarında krize bağlı hasar izi",
+   "tip": "arka duvar miyokard enfarktüsü"
+  },
+  "INJAS": {
+   "sade": "Kalbin ön duvarının iç katmanında zedelenme izi",
+   "tip": "anteroseptal subendokardiyal hasar"
+  },
+  "INJAL": {
+   "sade": "Kalbin ön ve yan duvarının iç katmanında zedelenme izi",
+   "tip": "anterolateral subendokardiyal hasar"
+  },
+  "INJIN": {
+   "sade": "Kalbin alt duvarının iç katmanında zedelenme izi",
+   "tip": "inferior subendokardiyal hasar"
+  },
+  "INJLA": {
+   "sade": "Kalbin yan duvarının iç katmanında zedelenme izi",
+   "tip": "lateral subendokardiyal hasar"
+  },
+  "INJIL": {
+   "sade": "Kalbin alt ve yan duvarının iç katmanında zedelenme izi",
+   "tip": "inferolateral subendokardiyal hasar"
+  },
+  "ISC_": {
+   "sade": "Kalp kasının az kanlandığını düşündüren, yeri belirsiz iz",
+   "tip": "özgül olmayan iskemi bulgusu"
+  },
+  "ISCAL": {
+   "sade": "Kalbin ön ve yan duvarı az kanlanıyor olabilir",
+   "tip": "anterolateral iskemi bulgusu"
+  },
+  "ISCIN": {
+   "sade": "Kalbin alt duvarı az kanlanıyor olabilir",
+   "tip": "inferior iskemi bulgusu"
+  },
+  "ISCIL": {
+   "sade": "Kalbin alt ve yan duvarı az kanlanıyor olabilir",
+   "tip": "inferolateral iskemi bulgusu"
+  },
+  "ISCAS": {
+   "sade": "Kalbin ön duvarı ve ara bölmesi az kanlanıyor olabilir",
+   "tip": "anteroseptal iskemi bulgusu"
+  },
+  "ISCLA": {
+   "sade": "Kalbin yan duvarı az kanlanıyor olabilir",
+   "tip": "lateral iskemi bulgusu"
+  },
+  "ISCAN": {
+   "sade": "Kalbin ön duvarı az kanlanıyor olabilir",
+   "tip": "anterior iskemi bulgusu"
+  },
+  "LVH": {
+   "sade": "Kalbin sol karıncık duvarı kalınlaşmış",
+   "tip": "sol ventrikül hipertrofisi"
+  },
+  "VCLVH": {
+   "sade": "Sinyalin yüksekliği sol karıncıkta kalınlaşma düşündürüyor",
+   "tip": "sol ventrikül hipertrofisi voltaj ölçütü"
+  },
+  "RVH": {
+   "sade": "Kalbin sağ karıncık duvarı kalınlaşmış",
+   "tip": "sağ ventrikül hipertrofisi"
+  },
+  "SEHYP": {
+   "sade": "İki karıncığın arasındaki duvar kalınlaşmış",
+   "tip": "septal hipertrofi"
+  },
+  "LAO/LAE": {
+   "sade": "Sol kulakçık genişlemiş ya da yük altında",
+   "tip": "sol atriyal genişleme"
+  },
+  "RAO/RAE": {
+   "sade": "Sağ kulakçık genişlemiş ya da yük altında",
+   "tip": "sağ atriyal genişleme"
+  },
+  "LAFB": {
+   "sade": "Sol taraftaki elektrik yolunun ön kolu tıkalı",
+   "tip": "sol ön fasiküler blok"
+  },
+  "LPFB": {
+   "sade": "Sol taraftaki elektrik yolunun arka kolu tıkalı",
+   "tip": "sol arka fasiküler blok"
+  },
+  "IRBBB": {
+   "sade": "Kalbin sağına giden elektrik yolu biraz gecikiyor",
+   "tip": "inkomplet sağ dal bloğu"
+  },
+  "CRBBB": {
+   "sade": "Kalbin sağına giden elektrik yolu tıkalı, sinyal dolaşıp geliyor",
+   "tip": "komplet sağ dal bloğu"
+  },
+  "ILBBB": {
+   "sade": "Kalbin soluna giden elektrik yolu biraz gecikiyor",
+   "tip": "inkomplet sol dal bloğu"
+  },
+  "CLBBB": {
+   "sade": "Kalbin soluna giden elektrik yolu tıkalı, sinyal dolaşıp geliyor",
+   "tip": "komplet sol dal bloğu"
+  },
+  "IVCD": {
+   "sade": "Elektrik sinyali karıncıklarda olağandan yavaş yayılıyor",
+   "tip": "intraventriküler iletim gecikmesi"
+  },
+  "1AVB": {
+   "sade": "Sinyal kulakçıktan karıncığa geç iletiliyor",
+   "tip": "birinci derece AV blok"
+  },
+  "2AVB": {
+   "sade": "Kulakçıktan gelen sinyallerin bazıları karıncığa ulaşmıyor",
+   "tip": "ikinci derece AV blok"
+  },
+  "3AVB": {
+   "sade": "Kulakçıkla karıncık arasındaki elektrik bağlantısı kopuk",
+   "tip": "üçüncü derece AV blok"
+  },
+  "LPR": {
+   "sade": "Sinyalin kulakçıktan karıncığa geçmesi uzun sürüyor",
+   "tip": "uzamış PR aralığı"
+  },
+  "WPW": {
+   "sade": "Kulakçıkla karıncık arasında fazladan bir elektrik yolu var",
+   "tip": "Wolff-Parkinson-White sendromu"
+  },
+  "LNGQT": {
+   "sade": "Kalp her atımdan sonra geç toparlanıyor",
+   "tip": "uzun QT aralığı"
+  },
+  "DIG": {
+   "sade": "Sinyalde bir kalp ilacının izi görülüyor",
+   "tip": "dijital etkisi"
+  },
+  "EL": {
+   "sade": "Sinyalde tuz-mineral dengesizliği ya da ilaç izi görülüyor",
+   "tip": "elektrolit bozukluğu veya ilaç etkisi"
+  },
+  "ANEUR": {
+   "sade": "Kalp duvarında balonlaşmayla uyumlu bir iz var",
+   "tip": "ventrikül anevrizmasıyla uyumlu ST-T değişikliği"
+  },
+  "NDT": {
+   "sade": "Atım sonundaki toparlanma dalgası biraz farklı, tek başına anlamı yok",
+   "tip": "tanısal olmayan T değişikliği"
+  },
+  "NST_": {
+   "sade": "Atımdan sonraki çizgide küçük, belirsiz bir değişiklik var",
+   "tip": "özgül olmayan ST değişikliği"
+  },
+  "NT_": {
+   "sade": "Toparlanma dalgasında küçük, belirsiz bir değişiklik var",
+   "tip": "özgül olmayan T değişikliği"
+  },
+  "STD_": {
+   "sade": "Atımdan sonraki çizgi olağandan aşağıda",
+   "tip": "ST çökmesi"
+  },
+  "STE_": {
+   "sade": "Atımdan sonraki çizgi olağandan yukarıda",
+   "tip": "ST yükselmesi"
+  },
+  "TAB_": {
+   "sade": "Toparlanma dalgasının biçimi olağandan farklı",
+   "tip": "T dalgası anormalliği"
+  },
+  "INVT": {
+   "sade": "Toparlanma dalgası ters dönmüş",
+   "tip": "ters T dalgası"
+  },
+  "LOWT": {
+   "sade": "Toparlanma dalgası olağandan basık",
+   "tip": "düşük genlikli T dalgası"
+  },
+  "ABQRS": {
+   "sade": "Ana atım dalgasının biçimi olağandan farklı",
+   "tip": "anormal QRS"
+  },
+  "QWAVE": {
+   "sade": "Atımın başında eski bir hasarı düşündürebilen çentik var",
+   "tip": "Q dalgası"
+  },
+  "LVOLT": {
+   "sade": "Kalbin sinyali olağandan zayıf ölçülmüş",
+   "tip": "düşük QRS voltajı"
+  },
+  "HVOLT": {
+   "sade": "Kalbin sinyali olağandan güçlü ölçülmüş",
+   "tip": "yüksek QRS voltajı"
+  }
+ },
+ "ust_sinif": {
+  "NORM": {
+   "sade": "Kalbin elektriği olağan",
+   "tip": "normal"
+  },
+  "MI": {
+   "sade": "Kalp krizine bağlı hasar izi",
+   "tip": "miyokard enfarktüsü"
+  },
+  "STTC": {
+   "sade": "Atım sonrası toparlanmada değişiklik",
+   "tip": "ST-T değişikliği"
+  },
+  "CD": {
+   "sade": "Elektrik yollarında gecikme ya da tıkanma",
+   "tip": "iletim bozukluğu"
+  },
+  "HYP": {
+   "sade": "Kalp duvarında kalınlaşma ya da genişleme",
+   "tip": "hipertrofi"
+  },
+  "ETİKETSİZ": {
+   "sade": "Arşivde kesin tanısı yazılmamış",
+   "tip": "etiketsiz"
+  }
+ },
+ "ritim": {
+  "REG": {
+   "sade": "Kalp düzenli atıyor",
+   "tip": "düzenli ritim"
+  },
+  "REG_ECT": {
+   "sade": "Kalp düzenli atıyor, arada bir erken atım geliyor",
+   "tip": "düzenli ritim, seyrek ektopi"
+  },
+  "TACHY": {
+   "sade": "Kalp düzenli ama hızlı atıyor",
+   "tip": "taşikardi (dakikada 100 üstü)"
+  },
+  "BRADY": {
+   "sade": "Kalp düzenli ama yavaş atıyor",
+   "tip": "bradikardi (dakikada 50 altı)"
+  },
+  "IRREG": {
+   "sade": "Atımların arası düzensiz",
+   "tip": "düzensiz ritim, atriyal fibrilasyon şüphesi"
+  },
+  "FREQV": {
+   "sade": "Sırası gelmeden doğan erken atımlar sık",
+   "tip": "sık ventriküler ektopi"
+  },
+  "BIGEM": {
+   "sade": "Her normal atımı bir erken atım izliyor",
+   "tip": "ventriküler bigemine"
+  },
+  "TRIGEM": {
+   "sade": "Her iki normal atımı bir erken atım izliyor",
+   "tip": "ventriküler trigemine"
+  },
+  "VRUN": {
+   "sade": "Erken atımlar art arda geliyor",
+   "tip": "ventriküler dizi, ventriküler taşikardi şüphesi"
+  },
+  "UNK": {
+   "sade": "Sinyal değerlendirmek için yeterli değil",
+   "tip": "yetersiz vuru"
+  }
+ },
+ "olay": {
+  "Ventriküler vuru dizisi (anlık)": {
+   "sade": "Art arda üç erken atım geldi",
+   "tip": "ventriküler dizi, taşikardi şüphesi"
+  },
+  "Ventriküler dizi (parça)": {
+   "sade": "Son 10 saniyede erken atımlar art arda geldi",
+   "tip": "ventriküler dizi, taşikardi şüphesi"
+  },
+  "Duraklama": {
+   "sade": "Kalp iki atım arasında olağandan uzun bekledi",
+   "tip": "duraklama"
+  },
+  "Sinyal kalitesi": {
+   "sade": "Sinyal zayıf, bu bölümün ölçümlerine güvenilmez",
+   "tip": "yetersiz sinyal kalitesi"
+  },
+  "Ritim değişimi": {
+   "sade": "Kalbin atış düzeni değişti",
+   "tip": "ritim değişimi"
+  },
+  "Taşikardi eşiği": {
+   "sade": "Kalp olağandan hızlı atıyor",
+   "tip": "taşikardi"
+  },
+  "Bradikardi eşiği": {
+   "sade": "Kalp olağandan yavaş atıyor",
+   "tip": "bradikardi"
+  },
+  "QTc sınırı aşıldı": {
+   "sade": "Kalp her atımdan sonra geç toparlanıyor",
+   "tip": "uzamış QTc aralığı"
+  },
+  "İlaç sonrası QTc artışı": {
+   "sade": "İlaçtan sonra kalbin toparlanma süresi uzadı",
+   "tip": "QTc uzaması, simülasyon"
+  },
+  "Ani nabız değişimi": {
+   "sade": "Nabız birden değişti",
+   "tip": "ani kalp hızı değişimi"
+  },
+  "R-R düzensizliği artışı": {
+   "sade": "Atımların arası her zamankinden düzensiz",
+   "tip": "artmış R-R değişkenliği"
+  },
+  "Arşivde benzer örnek yok": {
+   "sade": "Arşivde bu atışa yeterince benzeyen kayıt yok",
+   "tip": "düşük vektör benzerliği"
+  },
+  "Kritik tanılı vakalara benzerlik": {
+   "sade": "En benzer kayıtların çoğunda kalp krizi izi var",
+   "tip": "miyokard enfarktüsü etiketli komşular"
+  },
+  "Yeni sinyal örüntüsü": {
+   "sade": "Kalp bu hastanın önceki atışlarından farklı atıyor",
+   "tip": "yeni sinyal örüntüsü"
+  },
+  "İlaç simülasyonu": {
+   "sade": "İlaç denemesi başladı ya da bitti",
+   "tip": "ilaç simülasyonu"
+  }
+ },
+ "kayit": {
+  "I01": "Ara sıra erken atım",
+  "I02": "Üç atımda bir erken atım, bazen ikişer ikişer",
+  "I03": "Ara sıra erken atım, yakın zamanda kriz geçirmiş",
+  "I04": "Nabız yavaşlayıp hızlanıyor, kısa hızlanma nöbetleri",
+  "I05": "Kısa süren hızlı atım nöbetleri",
+  "I06": "Seyrek erken atım, atım sonrası çizgide değişiklik",
+  "I07": "Çoğunlukla düzenli, seyrek erken atım",
+  "I08": "Bir normal, bir erken atım dönemleri",
+  "I09": "Bazı atımlar iletilmiyor, seyrek erken atım",
+  "I10": "Hızlı nabız, bazı atımlar iletilmiyor",
+  "I11": "Bazı atımlar iletilmiyor",
+  "I12": "Çoğunlukla düzenli, seyrek erken atım",
+  "I13": "Ara sıra erken atım",
+  "I14": "Seyrek erken atım",
+  "I15": "Çoğunlukla düzenli, atım sonrası çizgi aşağıda",
+  "I16": "Kalbin sağına giden elektrik yolu tıkalı",
+  "I17": "Yavaş nabız, sağa giden elektrik yolu tıkalı",
+  "I18": "Ara sıra erken atım",
+  "I19": "Üç atımda bir erken atım, çok sık",
+  "I20": "Kulakçıktan ve karıncıktan erken atımlar, kısa nöbetler",
+  "I21": "Kulakçıktan gelen erken atımlar",
+  "I22": "Kısa hızlı atım nöbetleri, kulakçıktan erken atımlar",
+  "I23": "Seyrek erken atım, sinyal karıncıkta yavaş yayılıyor",
+  "I24": "Çoğunlukla düzenli, atım sonrası çizgi aşağıda",
+  "I25": "Çoğunlukla düzenli, kısa bir hızlı nöbet",
+  "I26": "Çoğunlukla düzenli, kısa bir hızlı nöbet",
+  "I27": "Bir normal, bir erken atım; çok sık",
+  "I28": "Yavaş nabız, seyrek erken atım",
+  "I29": "Sık erken atım, kısa hızlı nöbetler",
+  "I30": "Hızlı atım nöbetleri",
+  "I31": "Çok sık erken atım, hızlı nöbetler",
+  "I32": "Bir normal, bir erken atım dönemleri",
+  "I33": "Kulakçıktan gelen erken atımlar",
+  "I34": "Kulakçık kaynaklı kısa hızlı nöbetler",
+  "I35": "Hızlı nabız, erken atımlar",
+  "I36": "Hızlı nabız, bir normal bir erken atım dönemleri",
+  "I37": "Yavaş nabız, sık erken atım",
+  "I38": "Hızlı nabız, ikili ve üçlü erken atımlar",
+  "I39": "Yavaş nabız, sık erken atım",
+  "I40": "Seyrek erken atım, bazen bir normal bir erken",
+  "I41": "Çoğunlukla düzenli",
+  "I42": "Yarısı erken atım: bir normal, bir erken",
+  "I43": "Yarısı erken atım, kısa hızlı nöbetler",
+  "I44": "Sık erken atım, kısa hızlı nöbetler",
+  "I45": "Sık erken atım, bazen ikişer ikişer",
+  "I46": "Hızlı nabız, erken atımlar",
+  "I47": "Seyrek erken atım, bazen bir normal bir erken",
+  "I48": "Ara sıra erken atım",
+  "I49": "Yavaş ve düzensiz nabız, kulakçıklar titreşiyor",
+  "I50": "Hızlı ve düzensiz nabız, kulakçıklar titreşiyor",
+  "I51": "Hızlı nabız, çok sık erken atım",
+  "I52": "Yavaş nabız, bazen bir normal bir erken atım",
+  "I53": "Yarısı erken atım",
+  "I54": "Seyrek erken atım, kısa hızlı nöbet",
+  "I55": "Çoğunlukla düzenli, kısa hızlı nöbet",
+  "I56": "Çoğunlukla düzenli, nabız duruşla değişiyor",
+  "I57": "Hızlı nabız, seyrek erken atım",
+  "I58": "Yavaş nabız, seyrek erken atım",
+  "I59": "Seyrek erken atım, atım sonrası çizgi yukarıda",
+  "I60": "Erken atım yok, atım sonrası çizgi yukarıda",
+  "I61": "Yavaş nabız, erken atım yok",
+  "I62": "Karıncıktan doğan ritim dönemleri, yakın zamanda kriz geçirmiş",
+  "I63": "Ara sıra erken atım, yakın zamanda kriz geçirmiş",
+  "I64": "Seyrek erken atım, yakın zamanda kriz geçirmiş",
+  "I65": "Hızlı nabız, erken atımlar, kısa nöbetler",
+  "I66": "Ara sıra erken atım, kısa hızlı nöbetler",
+  "I67": "Hızlı nabız, sık erken atım, kısa nöbetler",
+  "I68": "Fazladan elektrik yolu var, ara sıra erken atım",
+  "I69": "Fazladan elektrik yolu var, yavaş nabız",
+  "I70": "Fazladan elektrik yolu var",
+  "I71": "Fazladan elektrik yolu var, bazen kulakçıklar titreşiyor",
+  "I72": "Hızlı nabız, erken atımlar",
+  "I73": "Yavaş nabız, seyrek erken atım",
+  "I74": "Hızlı nabız, erken atımlar",
+  "I75": "Yavaş nabız, sık erken atım, kısa nöbetler"
+ },
+ "onerilen": [
+  {
+   "kayit": "I42",
+   "t": 300,
+   "baslik": "Bir normal, bir erken atım"
+  },
+  {
+   "kayit": "I01",
+   "t": 0,
+   "baslik": "Olağan nabız, ara sıra erken atım"
+  },
+  {
+   "kayit": "I36",
+   "t": 300,
+   "baslik": "Hızlı nabız"
+  },
+  {
+   "kayit": "I61",
+   "t": 60,
+   "baslik": "Yavaş nabız"
+  },
+  {
+   "kayit": "I50",
+   "t": 0,
+   "baslik": "Düzensiz nabız"
+  }
+ ],
+ "ilac": {
+  "dofetilid": {
+   "sade": "Kalbin her atımdan sonra toparlanmasını belirgin biçimde uzatır",
+   "tip": "antiaritmik, sınıf III (hERG kanal blokajı)"
+  },
+  "kinidin": {
+   "sade": "Toparlanmayı uzatır, nabzı bir miktar hızlandırır",
+   "tip": "antiaritmik, sınıf IA"
+  },
+  "ranolazin": {
+   "sade": "Toparlanmayı az miktarda uzatır",
+   "tip": "antianginal"
+  },
+  "verapamil": {
+   "sade": "Toparlanma süresine neredeyse hiç dokunmaz",
+   "tip": "kalsiyum kanal blokeri"
+  },
+  "plasebo": {
+   "sade": "Etkisiz madde; karşılaştırma için verilir",
+   "tip": "plasebo, negatif kontrol"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "reference": "ECGCIPA core-lab ölçümleri (adeg.csv), algoritma: cardiac_twin.analyze_segment",
+ "ecgs": 400,
+ "subjects": 60,
+ "HR_bpm": {
+  "n": 400,
+  "bias": -0.01,
+  "mae": 0.25,
+  "sd": 0.3,
+  "loa95": [
+   -0.6,
+   0.6
+  ],
+  "pearson_r": 1.0
+ },
+ "QRS_ms": {
+  "n": 400,
+  "bias": 2.94,
+  "mae": 6.99,
+  "sd": 8.02,
+  "loa95": [
+   -12.8,
+   18.7
+  ],
+  "pearson_r": 0.644
+ },
+ "QT_ms": {
+  "n": 400,
+  "bias": -2.76,
+  "mae": 12.29,
+  "sd": 33.49,
+  "loa95": [
+   -68.4,
+   62.9
+  ],
+  "pearson_r": 0.596
+ },
+ "QTcF_ms": {
+  "n": 400,
+  "bias": -2.36,
+  "mae": 13.18,
+  "sd": 37.73,
+  "loa95": [
+   -76.3,
+   71.6
+  ],
+  "pearson_r": 0.672
+ },
+ "qt_missing_rate": 0.0
+}

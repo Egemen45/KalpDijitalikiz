@@ -1,0 +1,22 @@
+Kalibrasyon...
+{
+ "calibration": {
+  "queries": 4396,
+  "archive": 17441,
+  "k": 10,
+  "top1_similarity_percentiles": {
+   "1": 0.4184,
+   "5": 0.6013,
+   "25": 0.8141,
+   "50": 0.8907,
+   "75": 0.9284,
+   "95": 0.9543
+  },
+  "low_similarity_threshold": 0.6013,
+  "threshold_rule": "PTB-XL test katlarında en yakın komşu benzerliğinin 5. yüzdeliği",
+  "superclass_precision_at_k": 0.6474,
+  "superclass_top1_hit_rate": 0.6808,
+  "superclass_majority_vote_hit_rate": 0.7284,
+  "random_baseline_precision": 0.3511
+ }
+}

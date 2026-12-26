@@ -1,0 +1,13 @@
+.env
+data/jwt_secret
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+backups/
+*.dump
+certs/
+incartdb-*/
+ptb-xl-*/
+ecgrdvq*/
+ecgcipa/

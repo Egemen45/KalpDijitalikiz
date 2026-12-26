@@ -1,0 +1,26 @@
+{
+ "queries": 4381,
+ "archive": 17418,
+ "k": 10,
+ "top1_similarity_percentiles": {
+  "1": 0.4168,
+  "5": 0.6014,
+  "25": 0.814,
+  "50": 0.8906,
+  "75": 0.9284,
+  "95": 0.954
+ },
+ "low_similarity_threshold": 0.6014,
+ "threshold_rule": "PTB-XL test katlarında en yakın komşu benzerliğinin 5. yüzdeliği",
+ "superclass_precision_at_k": 0.6474,
+ "superclass_top1_hit_rate": 0.681,
+ "superclass_majority_vote_hit_rate": 0.727,
+ "random_baseline_precision": 0.3522,
+ "pgvector_hnsw": {
+  "queries": 1000,
+  "recall_at_k": 0.9999,
+  "latency_ms_p50": 3.62,
+  "latency_ms_p95": 7.22,
+  "note": "Filtreli hibrit sorgu (aynı hasta hariç + kat<=8) + ilişkisel JOIN dahil"
+ }
+}

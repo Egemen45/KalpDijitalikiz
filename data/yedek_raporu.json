@@ -1,0 +1,30 @@
+{
+ "zaman": "2026-12-24 20:16:55",
+ "dosya": "kalp_dijital_ikiz-20261224-201653.dump",
+ "boyut_mb": 4.13,
+ "sure_sn": 1.4,
+ "tablo": 21,
+ "farklar": {},
+ "sonuc": "eksiksiz",
+ "kaynak_satirlar": {
+  "kaynak_hasta": 18896,
+  "ekg_kayit": 21848,
+  "tani": 71,
+  "kayit_tani": 61119,
+  "izlem_oturumu": 26,
+  "ekg_parca": 22710,
+  "sinyal_embedding": 22710,
+  "dijital_ikiz": 19,
+  "uyari": 421,
+  "denetim_kaydi": 150,
+  "ilac": 5,
+  "ilac_etki": 80,
+  "ilac_senaryosu": 1,
+  "senaryo_parca": 56,
+  "hekim_karari": 2,
+  "kullanici": 0,
+  "bildirim": 0,
+  "yukleme_raporu": 0,
+  "sistem_ayari": 3
+ }
+}
