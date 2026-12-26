@@ -50,6 +50,21 @@ def _b64d(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+# --------------------------------------------------------------------------- tanıtım hesabı
+# README'de herkese açık yazılı hesap; gizli değildir. Sunucu yalnızca bu bilgisayara açıkken geçerlidir.
+TANITIM_EPOSTA, TANITIM_PAROLA = "admin@gmail.com", "admin123"
+
+
+def tanitim_acik() -> bool:
+    return bool(settings.tanitim_giris) and settings.host in ("127.0.0.1", "localhost", "::1")
+
+
+def tanitim_dogrula(eposta: str, parola: str) -> bool:
+    """Veri tabanı yokken README'deki hesapla giriş (projeyi indirip deneyen kişi için)."""
+    return (tanitim_acik() and eposta.strip().lower() == TANITIM_EPOSTA
+            and hmac.compare_digest(parola.encode("utf-8"), TANITIM_PAROLA.encode("utf-8")))
+
+
 # --------------------------------------------------------------------------- parola
 def parola_ozeti(parola: str) -> str:
     if bcrypt is None:

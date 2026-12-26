@@ -8,19 +8,26 @@ sinyali işleyen, hastanın dijital ikizini sürekli güncelleyen, anomali tespi
 
 ## Hızlı giriş (değerlendirme için)
 
-1. `py -3.13 run.py` ile başlatın ve http://127.0.0.1:8765 adresini açın.
-2. Hazır yönetici hesabıyla girin:
+Giriş için veri tabanı veya `.env` dosyası gerekmez.
+
+1. Python 3.13 ile paketleri kurun (aşağıda "Kurulum" 1. adım) ve başlatın: `py -3.13 run.py`
+2. http://127.0.0.1:8765 adresini açıp yönetici hesabıyla girin:
 
 | E-posta | Şifre | Rol |
 |---|---|---|
 | `admin@gmail.com` | `admin123` | Sistem yöneticisi (tüm sayfalar) |
 
-Bu hesap yalnızca yerel tanıtım içindir ve veri tabanında kayıtlıdır. Proje yeni bir bilgisayara boş veri
-tabanıyla kurulduysa önce şu komutla açılır (şifre sorulunca `admin123` yazın):
+**EKG kaydı oynatmak için** veri setleri gerekir (boyutları nedeniyle depoda yoktur). Proje köküne koyun:
 
-```powershell
-py -3.13 -m scripts.kullanici_olustur --eposta admin@gmail.com --ad "Admin" --rol yonetici
-```
+- [INCART](https://physionet.org/content/incartdb/1.0.0/) → `incartdb-1.0.0/` (denemek için tek kayıt yeter: `I08.dat`, `I08.hea`, `I08.atr`)
+- [PTB-XL 1.0.1](https://physionet.org/content/ptb-xl/1.0.1/) → `ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.1/`
+  (veri tabanı olmadan yalnızca `ptbxl_database.csv` ve `scp_statements.csv` yeter)
+
+**Saklı yordam, tetikleyici, karmaşık sorgu ve hata demosu** PostgreSQL ister; aşağıdaki kurulumu izleyin.
+Hiç kullanıcısı olmayan yeni veri tabanında yukarıdaki hesap ilk açılışta kendiliğinden oluşur.
+
+Bu hesap yalnızca yerel tanıtım içindir: sunucu dışa açılırsa (`CT_HOST` değişirse) veya
+`CT_TANITIM_GIRIS=0` ise veri tabanısız giriş ve kendiliğinden hesap açma çalışmaz.
 
 ## Kurulum
 

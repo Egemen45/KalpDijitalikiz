@@ -216,6 +216,7 @@ class Settings:
     bildirim: BildirimConfig = field(default_factory=BildirimConfig)
     google: GoogleConfig = field(default_factory=GoogleConfig)
     host: str = _env("CT_HOST", "127.0.0.1")
+    tanitim_giris: bool = _env("CT_TANITIM_GIRIS", True)   # README'deki admin hesabı (yalnızca yerel sunucuda)
     port: int = _env("CT_PORT", 8765)
     # Kimlik doğrulama (FG-29). Testlerde ve geliştirmede CT_AUTH_ENABLED=0 ile kapatılabilir.
     auth_enabled: bool = _env("CT_AUTH_ENABLED", True)

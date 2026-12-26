@@ -390,8 +390,14 @@ async def api_login(request: Request):
     eposta, parola = str(b.get("eposta", "")).strip(), str(b.get("parola", ""))
     repo = get_repository()
     if not repo.available:
-        return J({"error": "Veri tabanı yok; kullanıcı doğrulaması yapılamıyor. "
-                           "Geliştirme için CT_AUTH_ENABLED=0 ile çalıştırın."}, 503)
+        if kimlik.tanitim_dogrula(eposta, parola):
+            log.warning("Veri tabanı yok: tanıtım hesabıyla giriş yapıldı")
+            k = {"eposta": kimlik.TANITIM_EPOSTA, "ad": "Admin (tanıtım)", "rol": "yonetici"}
+            y = J({"ok": True, "kullanici": k})
+            kimlik.cerez_ayarla(y, kimlik.token_uret(k["eposta"], k["ad"], k["rol"]))
+            return y
+        return J({"error": "Veri tabanına bağlanılamadı, bu hesap doğrulanamıyor. .env dosyasındaki CT_PG_* "
+                           "ayarlarını kontrol edin veya README'deki tanıtım hesabıyla girin."}, 503)
     if not eposta or not parola:
         return J({"error": "E-posta ve parola gereklidir."}, 400)
     try:
@@ -1028,6 +1034,13 @@ async def ws_endpoint(ws: WebSocket):
         clients.discard(c)
 
 
+def tanitim_hesabi_ac(repo):
+    """Yeni kurulan (hiç kullanıcısı olmayan) yerel veri tabanında README'deki yönetici hesabını açar."""
+    if kimlik.tanitim_acik() and not repo.kullanicilar():
+        repo.kullanici_olustur(kimlik.TANITIM_EPOSTA, "Admin", kimlik.parola_ozeti(kimlik.TANITIM_PAROLA), "yonetici")
+        log.info("Boş veri tabanı: tanıtım yönetici hesabı açıldı (README)")
+
+
 async def on_startup():
     global loop
     loop = asyncio.get_running_loop()
@@ -1043,6 +1056,10 @@ async def on_startup():
                 log.info("İlaç tabloları veri tabanına yüklendi (VTG-19/20)")
         except Exception as e:  # noqa: BLE001
             log.warning("İlaç tabloları yüklenemedi: %s", e)
+        try:
+            await asyncio.to_thread(tanitim_hesabi_ac, repo)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Tanıtım hesabı açılamadı: %s", e)
     get_bildirim()                                        # giden kutusu iş parçacığı
     b = settings.bildirim
     log.info("Sunucu hazır: %s://%s:%s  | DB: %s | kimlik doğrulama: %s | bildirim: %s",

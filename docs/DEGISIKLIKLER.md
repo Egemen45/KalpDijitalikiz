@@ -662,6 +662,16 @@ gelecek iş olarak nerede kullanılabilirler. Özeti arayüzde **Kaynaklar** say
 - Bu hesaba e-posta gönderilmez: `CT_BILDIRIM_HARIC` (varsayılan `admin@gmail.com`), süzme `kuyruga_al` içinde.
   Arayüzde "gönderim kapalı" yazar; `?v=22` → `?v=23`.
 
+## 21. Projeyi indiren kişi admin ile girebilsin (2026-12-26)
+
+Depoda `.env` ve veri tabanı olmadığından giriş 503 veriyordu.
+
+- **`auth.py` / `server.py`:** veri tabanı yokken README'deki hesapla yönetici girişi (`tanitim_dogrula`); hiç
+  kullanıcısı olmayan veri tabanında aynı hesap açılışta oluşur (`tanitim_hesabi_ac`). İkisi de yalnızca sunucu
+  bu bilgisayara açıkken çalışır; `CT_TANITIM_GIRIS=0` kapatır.
+- **Test:** `tests/test_tanitim_giris.py` (8 test). Temiz kopyada, veri tabanısız: giriş çalıştı; I08 ve iki PTB-XL
+  CSV dosyası eklenince kayıt yüklendi ve akış başladı. Boş veri tabanında açılma yalnızca birim testle denendi.
+
 ## 6. Sık kullanılan komutlar
 ```powershell
 py -3.13 -m scripts.extract_ecgrdvq_features             # ECGRDVQ öznitelikleri + QT doğrulaması (~3 dk, bir kez)
